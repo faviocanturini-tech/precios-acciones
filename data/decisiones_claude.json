@@ -352453,10 +352453,10 @@
           "fecha": "2026-11-30",
           "hora_analisis": "09:03:48",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 31.52,
           "precio_venta_sugerido": 32.74,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -352475,7 +352475,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Tendencia bajista: S3 mayor descuento",
             "razon_precio_venta": "RSI alto: S3 mayor ganancia",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=67.7, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=67.7, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Cerca de maximos + Estocastico 87.3 (sobrecompra), RSI 67.7, descuento -1.71% insuficiente en dia gap-up risk-on; no perseguir (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -352562,10 +352563,10 @@
           "fecha": "2026-11-30",
           "hora_analisis": "09:03:48",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 108.49,
           "precio_venta_sugerido": 112.09,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S2",
           "slot_origen_venta": "S3",
@@ -352584,7 +352585,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Tendencia alcista: S2 cercano",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=55.8, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=55.8, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En maximos del periodo + Estocastico 83.5 + cerca de resistencia (1.9%); descuento -0.60% infimo, no comprar en maximos (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -352876,7 +352878,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-11-30 09:08",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Cerca de maximos + Estocastico 87.3 (sobrecompra), RSI 67.7, descuento -1.71% insuficiente en dia gap-up risk-on; no perseguir (Paso 2.5)"
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En maximos del periodo + Estocastico 83.5 + cerca de resistencia (1.9%); descuento -0.60% infimo, no comprar en maximos (Paso 2.5)"
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-11-27",
@@ -353119,10 +353146,10 @@
           "fecha": "2026-11-30",
           "hora_analisis": "09:04:26",
           "ticker": "AAPL",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 355.67,
           "precio_venta_sugerido": 369.73,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S5",
@@ -353141,7 +353168,8 @@
             "slot_seleccionado_venta": "5.-Optimizado-nov16",
             "razon_precio_compra": "Tendencia alcista: S1 cercano",
             "razon_precio_venta": "RSI alto: S5 mayor ganancia",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=66.0, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=66.0, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Cerca de maximos + Estocastico 88.7 + cerca de resistencia (0.6%), RSI 66; descuento -0.80% insuficiente, chase en resistencia (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -353262,10 +353290,10 @@
           "fecha": "2026-11-30",
           "hora_analisis": "09:04:26",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 394.8,
           "precio_venta_sugerido": 411.2,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -353284,7 +353312,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=62.8, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=62.8, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En maximos + Estocastico 92.7 (extremo) + pre-market +3.2%; descuento -1.30% persigue gap-up, entrada pobre si falla el rebote (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -353334,7 +353363,32 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-11-30 09:08",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "AAPL",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Cerca de maximos + Estocastico 88.7 + cerca de resistencia (0.6%), RSI 66; descuento -0.80% insuficiente, chase en resistencia (Paso 2.5)"
+          },
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En maximos + Estocastico 92.7 (extremo) + pre-market +3.2%; descuento -1.30% persigue gap-up, entrada pobre si falla el rebote (Paso 2.5)"
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-11-27",
@@ -353901,7 +353955,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-11-30 09:08",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-11-27",
@@ -354295,8 +354357,16 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-11-30 09:08",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     }
   ],
-  "ultima_actualizacion": "2026-11-27 09:58"
+  "ultima_actualizacion": "2026-11-30 09:08"
 }
