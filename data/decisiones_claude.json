@@ -354725,10 +354725,10 @@
           "fecha": "2026-12-01",
           "hora_analisis": "18:49:03",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 32.56,
           "precio_venta_sugerido": 33.38,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S2",
@@ -354748,7 +354748,8 @@
             "slot_seleccionado_venta": "2.-Ponderado-12m",
             "razon_precio_compra": "Tendencia bajista: S5 mayor descuento",
             "razon_precio_venta": "Tendencia bajista: S2 salir pronto",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=64.4, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=64.4, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En máximos del período + RSI 64.4 + estocástico 94.4; descuento -0.79% insuficiente, fillaría sin retroceso real (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -355168,7 +355169,24 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-01 18:55",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En máximos del período + RSI 64.4 + estocástico 94.4; descuento -0.79% insuficiente, fillaría sin retroceso real (Paso 2.5)"
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-01",
@@ -355492,10 +355510,10 @@
           "fecha": "2026-12-01",
           "hora_analisis": "18:49:57",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 641.49,
           "precio_venta_sugerido": 661.58,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -355514,7 +355532,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=51.5, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=51.5, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En máximos del período + estocástico 95.1; descuento -1.00% insuficiente para nombre estirado (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -355565,10 +355584,10 @@
           "fecha": "2026-12-01",
           "hora_analisis": "18:49:57",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 414.7,
           "precio_venta_sugerido": 433.8,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -355589,7 +355608,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=63.4, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=63.4, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 63.4 + estocástico 98.5 extremo + justo en resistencia (0.3%) en máximos; momentum demasiado estirado pese a -2.3% (Paso 2.1/2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -355640,7 +355660,32 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-01 18:55",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En máximos del período + estocástico 95.1; descuento -1.00% insuficiente para nombre estirado (Paso 2.5)"
+          },
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 63.4 + estocástico 98.5 extremo + justo en resistencia (0.3%) en máximos; momentum demasiado estirado pese a -2.3% (Paso 2.1/2.5)"
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-01",
@@ -356022,10 +356067,10 @@
           "fecha": "2026-12-01",
           "hora_analisis": "18:50:47",
           "ticker": "COHR",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 263.2,
           "precio_venta_sugerido": 290.99235,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S1",
@@ -356048,7 +356093,8 @@
             "razon_precio_venta": "Neutral: S1 balance [NINGUNO CUMPLE 3%]",
             "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=62.3, Patrón='En máximos del período', Cartera=6",
             "parametros_dinamicos": "[PAPER] neutro (RSI 40-65) → tope=7 acc, ganancia_obj=4.0%",
-            "ajuste_cantidad_venta": "Cantidad reducida de 4 a 0: solo 0 acción(es) alcanzan ganancia ≥4.0% al precio $290.99"
+            "ajuste_cantidad_venta": "Cantidad reducida de 4 a 0: solo 0 acción(es) alcanzan ganancia ≥4.0% al precio $290.99",
+            "ajuste_claude": "comprar → esperar: En máximos + RSI 62.3 + estocástico 94 + gap pre-market +7.6%; descuento -1.00% insuficiente, sería perseguir el gap (Paso 2.5)"
           },
           "limite_acciones": 7,
           "ganancia_minima_dinamica": 4.0,
@@ -356222,7 +356268,24 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-01 18:55",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Paper",
+            "ticker": "COHR",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En máximos + RSI 62.3 + estocástico 94 + gap pre-market +7.6%; descuento -1.00% insuficiente, sería perseguir el gap (Paso 2.5)"
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-01",
@@ -356404,10 +356467,10 @@
           "fecha": "2026-12-01",
           "hora_analisis": "18:51:36",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 641.49,
           "precio_venta_sugerido": 661.58,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -356427,7 +356490,8 @@
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S3 balance",
             "razon_decision": "Compra por señal de slots 1-5. RSI=51.5, Patrón='En máximos del período'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $644.49"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $644.49",
+            "ajuste_claude": "comprar → esperar: En máximos del período + estocástico 95.1; descuento -1.00% insuficiente para nombre estirado (Paso 2.5)"
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -356622,8 +356686,25 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-01 18:55",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En máximos del período + estocástico 95.1; descuento -1.00% insuficiente para nombre estirado (Paso 2.5)"
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-11-30 09:08"
+  "ultima_actualizacion": "2026-12-01 18:55"
 }
