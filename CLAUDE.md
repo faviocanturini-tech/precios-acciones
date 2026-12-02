@@ -361,7 +361,13 @@ existe = len(hoy) > 0
 **Si NO se cumplen las condiciones:**
 - Trigger de otro día: Ignorar silenciosamente
 - Ya existe análisis del día: Informar "Análisis Slot 6 ya ejecutado hoy"
-- Fuera de horario (después de 10:00 NY): Preguntar si desea ejecutar de todas formas
+- Entre 10:00 y 11:00 NY: Preguntar si desea ejecutar de todas formas
+- **Desde las 11:00 NY: NO se ejecuta** (corte automático en `ejecutar_slot6_todas_plataformas.py` y `run_slot6_cmd.py`, código 8 "FUERA DE HORARIO"; regla única en `fuera_de_horario_slot6()`, constante `HORA_LIMITE_NY=11`)
+
+**Otras reglas del flujo (02/12/2026):**
+- La ventana CMD del Slot 6 (`run_slot6_cmd.py`) se cierra sola **15 min** después de terminar si el estado es OK, feriado o fuera de horario. Con error queda abierta.
+- "Enviar Órdenes a IBKR" avisa al abrir si IBKR-UK Paper/Real no tiene análisis Slot 6 **de hoy** con sello de Claude, y pregunta si continuar.
+- La tarea `Trigger_Slot6_NY` tiene `WakeToRun=True` (despierta el PC; requiere estar enchufado).
 
 ### Checklist de Validación Slot 6 (OBLIGATORIO)
 
@@ -777,7 +783,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | onboarding_nuevo_ticker.py | 1.1.0 (26/10/2026) |
 | automatizar_trading.py | 1.2.0 (05/10/2026) |
 | Trading_Claude.py | 2.13.1 (16/10/2026) |
-| enviar_ordenes_ibkr.py | 1.4.0 (16/10/2026) |
+| enviar_ordenes_ibkr.py | 1.5.0 (02/12/2026) |
 | sync_ibkr_automatico.py | 1.5.0 (05/10/2026) |
 | descargar_precios_cloud.py | 1.4.3 (26/10/2026) |
 | comparar_slots_rentabilidad.py | 1.0.0 (01/03/2026) |
@@ -789,7 +795,8 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | monitor_precios_intraday.py | 1.4.0 (16/10/2026) |
 | revisar_y_aprobar_slot6.py | 1.5.0 (17/11/2026) |
 | alertas_sistema.py | 1.0.0 (16/11/2026) |
-| ejecutar_slot6_todas_plataformas.py | 1.4.0 (26/10/2026) |
+| ejecutar_slot6_todas_plataformas.py | 1.5.0 (02/12/2026) |
+| run_slot6_cmd.py | 1.1.0 (02/12/2026) |
 | sync_ibkr_flex.py | 1.10.0 (05/10/2026) |
 | calcular_rentabilidad_real.py | 1.1.1 (26/09/2026) |
 

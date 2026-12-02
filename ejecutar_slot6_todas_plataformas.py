@@ -3,7 +3,7 @@
 Ejecuta el análisis Slot 6 (Trading_Claude.py) para todas las plataformas
 y modos configurados en tickers_descarga.json que tengan tickers activos.
 
-Versión: 1.4.0 (26/10/2026)
+Versión: 1.5.0 (02/12/2026) - corte fuera de horario (>= 11:00 NY, código 8)
 
 Uso:
     python ejecutar_slot6_todas_plataformas.py [--force]
@@ -34,6 +34,25 @@ FERIADOS_NYSE = {
     "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
     "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
 }
+
+# (02/12/2026) Ningún análisis del Slot 6 puede EMPEZAR a partir de esta hora NY.
+# Caso real: el 01/12 el PC se suspendió durante el trigger de las 9:03 y el
+# análisis terminó corriendo a las 18:48, con el mercado ya cerrado.
+HORA_LIMITE_NY = 11  # 11:00 AM hora de Nueva York
+
+
+def fuera_de_horario_slot6():
+    """Devuelve (fuera, hora_ny 'HH:MM'). fuera=True si en NY ya son las 11:00 o más.
+    Lo usan este script y run_slot6_cmd.py (fuente única de la regla)."""
+    from zoneinfo import ZoneInfo
+    ahora_ny = datetime.now(ZoneInfo("America/New_York"))
+    return ahora_ny.hour >= HORA_LIMITE_NY, ahora_ny.strftime("%H:%M")
+
+
+def imprimir_fuera_de_horario(hora_ny):
+    print(f"\n⛔ FUERA DE HORARIO: son las {hora_ny} en Nueva York.")
+    print(f"   El análisis del Slot 6 solo puede ejecutarse antes de las {HORA_LIMITE_NY}:00 AM NY.")
+    print("   No se ejecuta el análisis.")
 
 
 def _git(args, timeout=20):
@@ -271,6 +290,11 @@ def main():
         print(f"\n⚠️  HOY ES FERIADO NYSE ({hoy_str}). El mercado está cerrado.")
         print("    No se ejecuta el análisis Slot 6.")
         sys.exit(6)  # 6 = feriado NYSE (run_slot6_cmd lo trata como "omitido", no como OK)
+
+    fuera, hora_ny = fuera_de_horario_slot6()
+    if fuera:
+        imprimir_fuera_de_horario(hora_ny)
+        sys.exit(8)  # 8 = fuera de horario (>= 11:00 NY)
 
     combinaciones = cargar_plataformas()
     print(f"\nPlataformas a analizar ({len(combinaciones)}):")

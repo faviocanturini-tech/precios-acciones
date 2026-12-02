@@ -570,6 +570,28 @@ def verificar_aprobacion_slot6(modo_var_value, parent=None):
     return resultado['ok']
 
 
+def faltantes_slot6_hoy():
+    """(02/12/2026) Modos IBKR-UK (Paper/Real) SIN análisis Slot 6 completo HOY.
+    Completo = existe la entrada de hoy y tiene el sello revision_claude.aprobado.
+    Reusa entradas_de_fecha (misma regla de deduplicación que la revisión)."""
+    from revisar_y_aprobar_slot6 import entradas_de_fecha
+    hoy = datetime.now().strftime('%Y-%m-%d')
+    try:
+        with open(DATA_DIR / "decisiones_claude.json", encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception as e:
+        return [f"IBKR-UK Paper/Real (no se pudo leer decisiones_claude.json: {e})"]
+    entradas = {(e.get('plataforma'), e.get('modo')): e for e in entradas_de_fecha(data, hoy)}
+    faltan = []
+    for modo in ("Paper", "Real"):
+        e = entradas.get((PLATAFORMA_IBKR, modo))
+        if e is None:
+            faltan.append(f"{PLATAFORMA_IBKR} {modo}: sin análisis de hoy")
+        elif e.get('revision_claude', {}).get('aprobado') is not True:
+            faltan.append(f"{PLATAFORMA_IBKR} {modo}: sin aprobación de Claude")
+    return faltan
+
+
 def crear_interfaz():
     """Crea la interfaz gráfica para enviar órdenes"""
 
@@ -582,6 +604,23 @@ def crear_interfaz():
     root.title("Enviar Órdenes a IBKR")
     root.geometry("1050x650")
     root.resizable(True, True)
+
+    # Aviso si no hay análisis Slot 6 completo de HOY (02/12/2026). Sin esto, el
+    # envío tomaba la decisión más reciente aunque fuera de otro día.
+    faltan = faltantes_slot6_hoy()
+    if faltan:
+        root.withdraw()
+        continuar = messagebox.askyesno(
+            "⚠ Slot 6 sin análisis completo de hoy",
+            "No hay un análisis completo del Slot 6 de hoy "
+            f"({datetime.now().strftime('%d/%m/%Y')}):\n\n• " + "\n• ".join(faltan) +
+            "\n\nSi continuás, las señales del Slot 6 pueden ser de otro día.\n\n"
+            "¿Deseás continuar?",
+            icon="warning", parent=root)
+        if not continuar:
+            root.destroy()
+            return
+        root.deiconify()
 
     # Frame principal
     frame_main = ttk.Frame(root, padding="10")

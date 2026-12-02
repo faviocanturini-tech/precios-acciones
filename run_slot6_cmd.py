@@ -11,6 +11,10 @@ Separa las dos capas para que un fallo de Claude NO impida el analisis mecanico:
 Si la auth de Claude falla, el borrador mecanico igual queda generado y el
 mensaje final lo dice con claridad (en vez de mentir con "completado").
 
+(02/12/2026) No arranca desde las 11:00 NY (fuera de horario). Si termina OK,
+feriado o fuera de horario, la ventana CMD se cierra sola a los 15 min; con
+error queda abierta para leerlo.
+
 Uso:
     python run_slot6_cmd.py                 # flujo completo (mecanico + revision)
     python run_slot6_cmd.py --solo-revision # solo revision (el mecanico ya corrio)
@@ -222,6 +226,94 @@ def esperar_reautenticacion(timeout_seg=600, intervalo=5):
 SOLO_REVISION = "--solo-revision" in sys.argv
 
 # ============================================================================
+# CIERRE AUTOMATICO DE LA VENTANA CMD (02/12/2026)
+# ============================================================================
+MINUTOS_CIERRE = 15
+
+
+def _procesos_windows():
+    """{pid: (ppid, nombre_exe_minusculas)} via Toolhelp32 (sin dependencias)."""
+    import ctypes
+    from ctypes import wintypes
+
+    class PROCESSENTRY32W(ctypes.Structure):
+        _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD),
+                    ("th32ProcessID", wintypes.DWORD),
+                    ("th32DefaultHeapID", ctypes.c_size_t),
+                    ("th32ModuleID", wintypes.DWORD), ("cntThreads", wintypes.DWORD),
+                    ("th32ParentProcessID", wintypes.DWORD),
+                    ("pcPriClassBase", ctypes.c_long), ("dwFlags", wintypes.DWORD),
+                    ("szExeFile", ctypes.c_wchar * 260)]
+
+    k32 = ctypes.windll.kernel32
+    k32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    snap = k32.CreateToolhelp32Snapshot(0x00000002, 0)  # TH32CS_SNAPPROCESS
+    if snap in (None, wintypes.HANDLE(-1).value):
+        return {}
+    procs = {}
+    try:
+        e = PROCESSENTRY32W()
+        e.dwSize = ctypes.sizeof(PROCESSENTRY32W)
+        ok = k32.Process32FirstW(snap, ctypes.byref(e))
+        while ok:
+            procs[e.th32ProcessID] = (e.th32ParentProcessID, e.szExeFile.lower())
+            ok = k32.Process32NextW(snap, ctypes.byref(e))
+    finally:
+        k32.CloseHandle(snap)
+    return procs
+
+
+def _pid_ventana_cmd():
+    """PID del cmd.exe que hospeda este script, o None.
+    Sube por los padres SOLO mientras sean python*.exe (el python del .venv es un
+    lanzador que crea otro python). El primer padre que no es python TIENE que ser
+    cmd.exe; si es otra cosa (bash de Claude Code, un IDE...) no se cierra nada."""
+    import os
+    try:
+        procs = _procesos_windows()
+        pid = os.getpid()
+        for _ in range(5):
+            ppid = procs.get(pid, (None, ""))[0]
+            if not ppid or ppid not in procs:
+                return None
+            nombre = procs[ppid][1]
+            if nombre == "cmd.exe":
+                return ppid
+            if not nombre.startswith("python"):
+                return None
+            pid = ppid
+    except Exception:
+        return None
+    return None
+
+
+def programar_cierre_ventana(minutos=MINUTOS_CIERRE):
+    """Programa (en un proceso oculto e independiente) el cierre de ESTA ventana
+    CMD dentro de 'minutos'. No bloquea: este script termina enseguida (evita el
+    rechazo de instancias solapadas, error 4320)."""
+    from datetime import datetime, timedelta
+    pid_cmd = _pid_ventana_cmd()
+    print("=" * 60)
+    if pid_cmd is None:
+        print("  Esta ventana queda abierta (no se detecto la consola CMD); cerrala cuando quieras.")
+        print("=" * 60)
+        return
+    seg = int(minutos * 60)
+    hora = (datetime.now() + timedelta(minutes=minutos)).strftime("%H:%M")
+    # ping como espera: 'timeout' falla sin consola. El filtro IMAGENAME evita matar
+    # otro proceso si el PID se reutilizo (p.ej. si cerraste la ventana antes).
+    orden = (f'cmd /c "ping -n {seg + 1} 127.0.0.1 >nul & '
+             f'taskkill /F /T /PID {pid_cmd} /FI "IMAGENAME eq cmd.exe" >nul 2>&1"')
+    try:
+        subprocess.Popen(orden, cwd=BASE_DIR, close_fds=True,
+                         creationflags=0x00000008 | 0x00000200 | 0x08000000)
+        # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW
+        print(f"  Esta ventana se cerrara automaticamente a las {hora} (en {minutos} min).")
+    except OSError as e:
+        print(f"  Esta ventana queda abierta (no se pudo programar el cierre: {e}).")
+    print("=" * 60)
+
+# ============================================================================
 # PASO 2: REVISION Y APROBACION DE CLAUDE (necesita sesion OAuth)
 # ============================================================================
 PROMPT_REVISION = (
@@ -280,6 +372,20 @@ def main():
     print("=" * 60)
     print()
 
+    # Corte por horario (02/12/2026): ningun analisis empieza desde las 11:00 NY.
+    # Aplica tambien a --solo-revision. Regla unica en ejecutar_slot6_todas_plataformas.
+    from ejecutar_slot6_todas_plataformas import fuera_de_horario_slot6, imprimir_fuera_de_horario
+    fuera, hora_ny = fuera_de_horario_slot6()
+    if fuera:
+        imprimir_fuera_de_horario(hora_ny)
+        print()
+        print("=" * 70)
+        print("  ESTADO: FUERA DE HORARIO - ANALISIS NO EJECUTADO")
+        print("=" * 70)
+        print()
+        programar_cierre_ventana()
+        return
+
     # ============================================================================
     # PASO 1: ANALISIS MECANICO (Python puro, NO necesita Claude)
     # ============================================================================
@@ -295,7 +401,14 @@ def main():
         if r1.returncode == 6:  # feriado NYSE: no hay nada que revisar ni aprobar
             print("  " + "-" * 56)
             print("  [1/2] FERIADO NYSE: mercado cerrado. Slot 6 omitido (sin revision de Claude).")
-            print("=" * 60)
+            print()
+            programar_cierre_ventana()
+            return
+        if r1.returncode == 8:  # cruzo las 11:00 NY justo al arrancar el mecanico
+            print("  " + "-" * 56)
+            print("  [1/2] FUERA DE HORARIO: Slot 6 no ejecutado (sin revision de Claude).")
+            print()
+            programar_cierre_ventana()
             return
         mecanico_ok = (r1.returncode == 0)
         data_desactualizada = (r1.returncode == 3)  # DATA DE PRECIOS DESACTUALIZADA
@@ -370,6 +483,7 @@ def main():
     # ============================================================================
     print()
     print("=" * 70)
+    hubo_error = True  # solo el estado OK cierra la ventana sola
     if not SOLO_REVISION and data_desactualizada:
         print("  ESTADO: CANCELADO - DATA DE PRECIOS DESACTUALIZADA")
         print("  No se generaron decisiones (no se corrio sobre datos viejos).")
@@ -392,12 +506,17 @@ def main():
         print("  Luego reintenta:  python run_slot6_cmd.py --solo-revision")
     else:
         print("  ESTADO: OK - ANALISIS CON REVISION Y SELLO DE CLAUDE")
+        hubo_error = False
     print("=" * 70)
 
     print()
-    print("=" * 60)
-    print("  Esta ventana queda abierta (no espera nada); cerrala cuando quieras.")
-    print("=" * 60)
+    if hubo_error:
+        # Con error la ventana queda abierta para poder leer que paso.
+        print("=" * 60)
+        print("  Esta ventana queda abierta para que revises el error; cerrala cuando quieras.")
+        print("=" * 60)
+    else:
+        programar_cierre_ventana()
     # NOTA: no usar input()/pause aqui. El lanzador abre la consola con 'cmd /k',
     # que mantiene la ventana abierta por si solo. Bloquear con input() dejaria el
     # proceso vivo y provocaba el rechazo de instancias solapadas (error 4320).
