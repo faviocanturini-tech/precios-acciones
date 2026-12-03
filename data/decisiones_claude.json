@@ -359416,10 +359416,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:04:11",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 33.37,
           "precio_venta_sugerido": 34.4,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -359439,7 +359439,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "RSI alto: S3 mayor ganancia",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=66.1, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=66.1, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 66.1 (>65, sobrecompra) + En maximos del periodo (33.50 vs resist 34.75) y descuento solo -0.39%: insuficiente para comprar en maximos (Paso 2.1/2.5). Contexto hawkish: suba Fed 9-dic ~91%, rotacion saliendo de AI, futuros S&P -1.16%."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -359529,10 +359530,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:04:11",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 110.93,
           "precio_venta_sugerido": 115.11,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S2",
@@ -359553,7 +359554,8 @@
             "slot_seleccionado_venta": "2.-Ponderado-12m",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S2 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=58.8, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=58.8, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En maximos del periodo, tend10d=84 (extremo), precio 112.85 pegado a resistencia 113.63; descuento -1.70% deja la compra aun en maximos. Mercado cauteloso (Fed hike, rotacion AI). Veto (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -359860,7 +359862,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-03 09:28",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 66.1 (>65, sobrecompra) + En maximos del periodo (33.50 vs resist 34.75) y descuento solo -0.39%: insuficiente para comprar en maximos (Paso 2.1/2.5). Contexto hawkish: suba Fed 9-dic ~91%, rotacion saliendo de AI, futuros S&P -1.16%."
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En maximos del periodo, tend10d=84 (extremo), precio 112.85 pegado a resistencia 113.63; descuento -1.70% deja la compra aun en maximos. Mercado cauteloso (Fed hike, rotacion AI). Veto (Paso 2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-02",
@@ -360181,10 +360208,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:04:51",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 637.9,
           "precio_venta_sugerido": 659.87,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S3",
@@ -360204,7 +360231,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S5 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=54.2, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=54.2, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: En maximos del periodo, tend10d=54; descuento -1.30% insuficiente para mega-cap AI con suba Fed 9-dic y rotacion saliendo de AI (Paso 2.5). Real money -> cautela."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -360256,10 +360284,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:04:51",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 414.82,
           "precio_venta_sugerido": 433.93,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -360280,7 +360308,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=60.8, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=60.8, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 60.8 elevado, En maximos del periodo, precio 424.59 pegado a resistencia 427.86; descuento -2.30% sigue en zona de maximos. Alta beta + rotacion AI + Fed hike. Veto (Paso 2.1/2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -360331,7 +360360,32 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-03 09:28",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En maximos del periodo, tend10d=54; descuento -1.30% insuficiente para mega-cap AI con suba Fed 9-dic y rotacion saliendo de AI (Paso 2.5). Real money -> cautela."
+          },
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 60.8 elevado, En maximos del periodo, precio 424.59 pegado a resistencia 427.86; descuento -2.30% sigue en zona de maximos. Alta beta + rotacion AI + Fed hike. Veto (Paso 2.1/2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-02",
@@ -360923,7 +360977,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-03 09:28",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-02",
@@ -361104,10 +361166,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:06:18",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 637.9,
           "precio_venta_sugerido": 659.87,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S3",
@@ -361128,7 +361190,8 @@
             "razon_precio_compra": "Neutral: S5 balance",
             "razon_precio_venta": "Neutral: S3 balance",
             "razon_decision": "Compra por señal de slots 1-5. RSI=54.2, Patrón='En máximos del período'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $640.90"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $640.90",
+            "ajuste_claude": "comprar → esperar: En maximos del periodo, tend10d=54; descuento -1.30% insuficiente en contexto hawkish (Fed hike, rotacion AI). Consistente con IBKR-UK Real (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -361290,10 +361353,10 @@
           "fecha": "2026-12-03",
           "hora_analisis": "09:06:18",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 414.82,
           "precio_venta_sugerido": 433.93,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -361316,7 +361379,8 @@
             "razon_precio_venta": "Neutral: S3 balance",
             "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=60.8, Patrón='En máximos del período', Cartera=4",
             "ajuste_cantidad_venta": "Cantidad reducida de 4 a 1: solo 1 acción(es) alcanzan ganancia ≥3.0% al precio $433.93",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $417.82"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $417.82",
+            "ajuste_claude": "comprar → esperar: RSI 60.8, En maximos, pegado a resistencia; descuento -2.30% insuficiente. Alta beta + rotacion AI + Fed hike. Consistente con IBKR-UK Real (Paso 2.1/2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -361330,8 +361394,33 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-03 09:28",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "En maximos del periodo, tend10d=54; descuento -1.30% insuficiente en contexto hawkish (Fed hike, rotacion AI). Consistente con IBKR-UK Real (Paso 2.5)."
+          },
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 60.8, En maximos, pegado a resistencia; descuento -2.30% insuficiente. Alta beta + rotacion AI + Fed hike. Consistente con IBKR-UK Real (Paso 2.1/2.5)."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-02 09:44"
+  "ultima_actualizacion": "2026-12-03 09:28"
 }
