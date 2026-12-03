@@ -306,8 +306,9 @@ def programar_cierre_ventana(minutos=MINUTOS_CIERRE):
              f'taskkill /F /T /PID {pid_cmd} /FI "IMAGENAME eq cmd.exe" >nul 2>&1"')
     try:
         subprocess.Popen(orden, cwd=BASE_DIR, close_fds=True,
-                         creationflags=0x00000008 | 0x00000200 | 0x08000000)
-        # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW
+                         creationflags=0x00000200 | 0x08000000)
+        # CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW. NO usar DETACHED_PROCESS:
+        # anula CREATE_NO_WINDOW y 'ping' abre su propia consola visible.
         print(f"  Esta ventana se cerrara automaticamente a las {hora} (en {minutos} min).")
     except OSError as e:
         print(f"  Esta ventana queda abierta (no se pudo programar el cierre: {e}).")
