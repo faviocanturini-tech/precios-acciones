@@ -16,8 +16,10 @@ Uso:
     python onboarding_nuevo_ticker.py AAPL
     python onboarding_nuevo_ticker.py AAPL --callback "nombre_funcion"
 
-Version: 1.1.0
-Fecha: 26/10/2026 - Commitea CSV + parámetros al terminar (evita conflictos de autostash)
+Version: 1.2.0
+Fecha: 04/12/2026 - Commitea también Resultado_de_Analisis.json (sin él, el próximo
+       recálculo ponderado de Slots 1/2 borraba el ticker: caso SMCI)
+       26/10/2026 - Commitea CSV + parámetros al terminar (evita conflictos de autostash)
 """
 
 import os
@@ -710,8 +712,9 @@ def onboarding_ticker(ticker, callback=None):
     try:
         from git_utils import commit_pull_push
         ok, detalle = commit_pull_push(
-            ["data/auto_update_log.csv", "data/parametros_activos.json"],
-            f"Onboarding {ticker}: precios históricos y parámetros")
+            ["data/auto_update_log.csv", "data/parametros_activos.json",
+             "data/Resultado_de_Analisis.json"],
+            f"Onboarding {ticker}: precios históricos, análisis 12m y parámetros")
         log(f"Git: {detalle}")
         if not ok:
             resultado['errores'].append(f"No se pudo subir a GitHub: {detalle}")

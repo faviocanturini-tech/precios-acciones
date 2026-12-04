@@ -4,11 +4,16 @@
 =============================================================================
 SCRIPT: Análisis de Inversiones con Optimización Multi-Período
 =============================================================================
-VERSIÓN: 2.11.0
+VERSIÓN: 2.12.0
 FECHA DE CREACIÓN: 13/12/2025 10:45:00
-ÚLTIMA MODIFICACIÓN: 01/09/2026
+ÚLTIMA MODIFICACIÓN: 04/12/2026
 
-MEJORAS EN ESTA VERSIÓN (v2.11.0):
+MEJORAS EN ESTA VERSIÓN (v2.12.0):
+- PROTECCIÓN: "Calcular Parámetros Ponderados" ya no borra en silencio los tickers
+  del slot sin análisis 12m: pregunta si conservar sus parámetros (Sí/No/Cancelar).
+  Así se perdió SMCI el 01/09/2026 (y luego S3/S4/S5 en cascada).
+
+MEJORAS EN VERSIÓN (v2.11.0):
 - NUEVO: Botón "Recalcular Analisis 12m" en ventana Parámetros Activos — corre
   recalcular_analisis_todos.py (análisis completo 12m de todos los tickers, en
   paralelo) con ventana de progreso en vivo; al terminar se pondera con "Calcular Slots 1/2"
@@ -1639,6 +1644,30 @@ def administrar_parametros_activos():
                         if param:
                             nuevos_params.append(param)
 
+                conservados = []
+                if nuevos_params:
+                    # Protección (04/12/2026): no borrar en silencio los tickers del slot
+                    # que no tienen análisis 12m (así se perdió SMCI el 01/09/2026).
+                    actuales = datos_slots["slots"][slot_destino].get("parametros_activos") or []
+                    nuevos_tk = {p.get('ticker_symbol') for p in nuevos_params}
+                    perdidos = [p for p in actuales if p.get('ticker_symbol') not in nuevos_tk]
+                    if perdidos:
+                        nombres = ", ".join(sorted(str(p.get('ticker_symbol', '?')) for p in perdidos))
+                        resp = messagebox.askyesnocancel(
+                            "Tickers sin análisis 12m",
+                            f"Estos tickers quedarían SIN parámetros en Slot {slot_destino} "
+                            f"porque no tienen análisis 12m:\n\n{nombres}\n\n"
+                            f"¿Conservar sus parámetros actuales?\n\n"
+                            f"Sí = conservarlos (recomendado)\n"
+                            f"No = eliminarlos del slot\n"
+                            f"Cancelar = no guardar nada",
+                            parent=ventana_pond)
+                        if resp is None:
+                            return
+                        if resp:
+                            conservados = perdidos
+                            nuevos_params = nuevos_params + perdidos
+
                 if nuevos_params:
                     datos_slots["slots"][slot_destino]["nombre"] = f"{slot_destino}.-Ponderado-12m"
                     datos_slots["slots"][slot_destino]["parametros_activos"] = nuevos_params
@@ -1648,6 +1677,9 @@ def administrar_parametros_activos():
                         detalle = f"Todos los tickers ({total_slot}), cada uno con su análisis más reciente"
                     else:
                         detalle = f"Período {combo_periodo.get()}: {total_slot} tickers"
+                    if conservados:
+                        detalle += (f"\nConservados sin recalcular ({len(conservados)}): "
+                                    + ", ".join(sorted(str(p.get('ticker_symbol')) for p in conservados)))
                     messagebox.showinfo("Completado",
                         f"Slot {slot_destino} actualizado\n\n"
                         f"{detalle}\n\n"

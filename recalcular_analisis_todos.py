@@ -30,8 +30,9 @@ Uso:
     python recalcular_analisis_todos.py --workers 4 AAPL MSFT
     python recalcular_analisis_todos.py --serie         # sin paralelizar (1 a la vez)
 
-VERSION: 1.1.0
-FECHA: 31/08/2026
+VERSION: 1.2.0
+FECHA: 04/12/2026 - Al terminar avisa los tickers asignados a plataformas sin analisis 12m
+       31/08/2026
 """
 
 import os
@@ -68,6 +69,37 @@ def tickers_del_json():
         if len(partes) >= 4:
             ts.append(partes[1])
     return sorted(set(ts))
+
+
+def tickers_plataforma_sin_analisis():
+    """Tickers asignados a alguna plataforma (tickers_descarga.json) que no tienen
+    analisis 12m en Resultado_de_Analisis.json. Este script solo recalcula tickers
+    que YA tienen analisis, asi que estos nunca se recuperan solos (caso SMCI 12/2026).
+    Devuelve {ticker: ["TYBA Real", ...]}."""
+    try:
+        cfg = json.load(open("data/tickers_descarga.json", encoding="utf-8"))
+    except Exception:
+        return {}
+    con_analisis = set(tickers_del_json())
+    faltan = {}
+    for plat, pdatos in (cfg.get("plataformas") or {}).items():
+        for modo, mdatos in ((pdatos or {}).get("modos") or {}).items():
+            for t in (mdatos or {}).get("tickers") or []:
+                if t not in con_analisis:
+                    faltan.setdefault(t, []).append(f"{plat} {modo}")
+    return faltan
+
+
+def avisar_tickers_sin_analisis():
+    faltan = tickers_plataforma_sin_analisis()
+    if not faltan:
+        return
+    print("\n" + "!" * 60)
+    print(f"AVISO: {len(faltan)} ticker(s) asignados a plataformas SIN analisis 12m")
+    print("(este script no los procesa; el ponderado de Slot 1/2 los dejaria sin parametros)")
+    for t in sorted(faltan):
+        print(f"  ⚠ {t}  ({', '.join(faltan[t])})  -> correr onboarding_nuevo_ticker.py {t}")
+    print("!" * 60)
 
 
 def csv_recien_generado(ticker):
@@ -178,6 +210,7 @@ def main():
     print(f"Completado en {time.time()-t0:.0f}s")
     print(f"  OK ({len(ok_list)}): {', '.join(sorted(ok_list)) if ok_list else '-'}")
     print(f"  Saltados ({len(fail_list)}): {', '.join(sorted(fail_list)) if fail_list else '-'}")
+    avisar_tickers_sin_analisis()
     print("\nAhora en la GUI: 'Calcular Parametros Ponderados' -> check 'Todos los tickers' -> Slot 1 y 2.")
 
 
