@@ -367,7 +367,7 @@ existe = len(hoy) > 0
 **Otras reglas del flujo (02/12/2026):**
 - La ventana CMD del Slot 6 (`run_slot6_cmd.py`) se cierra sola **15 min** después de terminar si el estado es OK, feriado o fuera de horario. Con error queda abierta.
 - "Enviar Órdenes a IBKR" avisa al abrir si IBKR-UK Paper/Real no tiene análisis Slot 6 **de hoy** con sello de Claude, y pregunta si continuar.
-- La tarea `Trigger_Slot6_NY` tiene `WakeToRun=True` (despierta el PC; requiere estar enchufado).
+- La tarea `Trigger_Slot6_NY` tiene `WakeToRun=True` (despierta el PC; requiere estar enchufado) y `StartWhenAvailable=True` (si se perdió la ejecución, p.ej. por reinicio de Windows Update sin sesión iniciada, corre al iniciar sesión; el corte de las 11:00 NY evita corridas tardías). Cambiar estos ajustes requiere PowerShell como administrador.
 
 ### Checklist de Validación Slot 6 (OBLIGATORIO)
 
