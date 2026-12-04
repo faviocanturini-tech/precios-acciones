@@ -361773,10 +361773,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:31:54",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 32.98,
           "precio_venta_sugerido": 34.0,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -361795,7 +361795,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=59.3, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=59.3, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Cerca de maximos y sobrecompra; descuento -0.39% insignificante en dia de riesgo alto (payrolls -6k, temor IA, Fed sube la proxima semana) (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -361882,10 +361883,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:31:54",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 109.68,
           "precio_venta_sugerido": 114.48,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -361906,7 +361907,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=58.0, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=58.0, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: A 1.1% del maximo de 12m, RSI 64.6, +16% en 30d y cerca de resistencia; -1.7% no compensa en dia volatil (Paso 2.1/2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -362215,7 +362217,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-5-5",
+        "fecha_revision": "2026-12-04 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Cerca de maximos y sobrecompra; descuento -0.39% insignificante en dia de riesgo alto (payrolls -6k, temor IA, Fed sube la proxima semana) (Paso 2.5)."
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "A 1.1% del maximo de 12m, RSI 64.6, +16% en 30d y cerca de resistencia; -1.7% no compensa en dia volatil (Paso 2.1/2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-03",
@@ -362604,10 +362631,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:32:53",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 621.23,
           "precio_venta_sugerido": 646.8,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S1",
@@ -362625,7 +362652,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S1 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=50.9, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=50.9, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Dia volatil con renovado temor por gasto en IA (reporte OpenAI); -1.0% se llenaria en la apertura sin colchon. Exigir mas descuento (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -362676,10 +362704,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:32:53",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 414.99,
           "precio_venta_sugerido": 434.1,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -362700,7 +362728,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=59.2, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=59.2, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: +11.7% en 5d, RSI 62.7, en maximos del periodo y cerca de resistencia; -2.3% poco para un high-beta con futuros Nasdaq -2% (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -362711,7 +362740,32 @@
           },
           "costo_estimado": 414.99
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-5-5",
+        "fecha_revision": "2026-12-04 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Dia volatil con renovado temor por gasto en IA (reporte OpenAI); -1.0% se llenaria en la apertura sin colchon. Exigir mas descuento (Paso 2.5)."
+          },
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "+11.7% en 5d, RSI 62.7, en maximos del periodo y cerca de resistencia; -2.3% poco para un high-beta con futuros Nasdaq -2% (Paso 2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-03",
@@ -363057,10 +363111,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:34:02",
           "ticker": "SPCX",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 137.08,
           "precio_venta_sugerido": 141.8928,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -363079,7 +363133,8 @@
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S3 balance [NINGUNO CUMPLE 3%]",
             "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=48.9, Patrón='Cerca de máximos', Cartera=5",
-            "parametros_dinamicos": "[PAPER] neutro (RSI 40-65) → tope=7 acc, ganancia_obj=4.0%"
+            "parametros_dinamicos": "[PAPER] neutro (RSI 40-65) → tope=7 acc, ganancia_obj=4.0%",
+            "ajuste_claude": "comprar → esperar: +8.9% en 5d; -1.2% es poco para un ticker muy volatil en dia risk-off (Paso 2.5)."
           },
           "limite_acciones": 7,
           "ganancia_minima_dinamica": 4.0,
@@ -363098,10 +363153,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:34:02",
           "ticker": "TSM",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 369.88,
           "precio_venta_sugerido": 383.25,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S2",
@@ -363121,7 +363176,8 @@
             "razon_precio_compra": "Tendencia bajista: S5 mayor descuento",
             "razon_precio_venta": "Tendencia bajista: S2 salir pronto",
             "razon_decision": "Compra por señal de slots 1-5. RSI=42.8, Patrón='Cerca de máximos'",
-            "parametros_dinamicos": "[PAPER] neutro (RSI 40-65) → tope=7 acc, ganancia_obj=4.0%"
+            "parametros_dinamicos": "[PAPER] neutro (RSI 40-65) → tope=7 acc, ganancia_obj=4.0%",
+            "ajuste_claude": "comprar → esperar: +9.8% en 5d; semis en plena venta por temor IA, -1.56% se llenaria en la apertura sin colchon (Paso 2.5)."
           },
           "limite_acciones": 7,
           "ganancia_minima_dinamica": 4.0,
@@ -363293,7 +363349,32 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-5-5",
+        "fecha_revision": "2026-12-04 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Paper",
+            "ticker": "SPCX",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "+8.9% en 5d; -1.2% es poco para un ticker muy volatil en dia risk-off (Paso 2.5)."
+          },
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Paper",
+            "ticker": "TSM",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "+9.8% en 5d; semis en plena venta por temor IA, -1.56% se llenaria en la apertura sin colchon (Paso 2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-03",
@@ -363474,10 +363555,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:35:10",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 621.23,
           "precio_venta_sugerido": 646.8,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S1",
@@ -363496,7 +363577,8 @@
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S1 balance",
             "razon_decision": "Compra por señal de slots 1-5. RSI=50.9, Patrón='Cerca de máximos'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $624.23"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $624.23",
+            "ajuste_claude": "comprar → esperar: Dia volatil con renovado temor por gasto en IA; -1.0% insuficiente (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -363658,10 +363740,10 @@
           "fecha": "2026-12-04",
           "hora_analisis": "09:35:10",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 414.99,
           "precio_venta_sugerido": 434.1,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -363684,7 +363766,8 @@
             "razon_precio_venta": "Neutral: S3 balance",
             "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=59.2, Patrón='En máximos del período', Cartera=4",
             "ajuste_cantidad_venta": "Cantidad reducida de 4 a 1: solo 1 acción(es) alcanzan ganancia ≥3.0% al precio $434.10",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $417.99"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $417.99",
+            "ajuste_claude": "comprar → esperar: +11.7% en 5d, RSI 62.7, cerca de resistencia; -2.3% poco para high-beta en dia risk-off (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -363698,8 +363781,33 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-5-5",
+        "fecha_revision": "2026-12-04 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Dia volatil con renovado temor por gasto en IA; -1.0% insuficiente (Paso 2.5)."
+          },
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "+11.7% en 5d, RSI 62.7, cerca de resistencia; -2.3% poco para high-beta en dia risk-off (Paso 2.5)."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-03 09:28"
+  "ultima_actualizacion": "2026-12-04 09:36"
 }
