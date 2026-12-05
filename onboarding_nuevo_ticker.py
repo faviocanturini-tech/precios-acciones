@@ -16,8 +16,10 @@ Uso:
     python onboarding_nuevo_ticker.py AAPL
     python onboarding_nuevo_ticker.py AAPL --callback "nombre_funcion"
 
-Version: 1.2.0
-Fecha: 04/12/2026 - Commitea también Resultado_de_Analisis.json (sin él, el próximo
+Version: 1.3.0
+Fecha: 05/12/2026 - Guarda el análisis en escala correcta y con meses en español
+       (reusa guardar_con_escala_corregida/clave_periodo_es de recalcular_analisis_todos)
+       04/12/2026 - Commitea también Resultado_de_Analisis.json (sin él, el próximo
        recálculo ponderado de Slots 1/2 borraba el ticker: caso SMCI)
        26/10/2026 - Commitea CSV + parámetros al terminar (evita conflictos de autostash)
 """
@@ -232,8 +234,17 @@ def ejecutar_analisis(ruta_csv, ticker):
                     'df_simulacion': resultado['df_simulacion']
                 }
 
-        # Guardar en JSON
-        guardar_en_resultado_json(resultados, ruta_csv, ticker)
+        # Guardar en JSON con la MISMA escala y clave que recalcular_analisis_todos.py:
+        # guardar_en_resultado_json multiplica promedio_max/min x100 (quedaba 1350 en
+        # vez de 13.5 y el siguiente ponderado de Slot 1/2 heredaba el error, caso
+        # SPCX/SMCI) y la clave usaba meses en ingles (DEC) que _periodo_sort_key no
+        # reconoce. Se guarda una COPIA: guardar_con_escala_corregida divide en sitio
+        # y 'resultados' se usa despues sin corregir en calcular_slot_1_2.
+        from recalcular_analisis_todos import guardar_con_escala_corregida, clave_periodo_es
+        ruta_clave = os.path.join(os.path.dirname(ruta_csv),
+                                  f"Datos_{ticker}_{clave_periodo_es(ruta_csv)}.csv")
+        guardar_con_escala_corregida({k: dict(v) for k, v in resultados.items()},
+                                     ruta_clave, ticker)
 
         log(f"  Analisis completado y guardado", 65)
         return resultados

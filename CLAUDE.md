@@ -780,7 +780,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | Recomendar_Compra_Venta.py | 3.16.4 (16/11/2026) |
 | git_utils.py | 1.4.0 (17/11/2026) |
 | Analisis_de_Acciones.py | 2.12.0 (04/12/2026) |
-| onboarding_nuevo_ticker.py | 1.2.0 (04/12/2026) |
+| onboarding_nuevo_ticker.py | 1.3.0 (05/12/2026) |
 | automatizar_trading.py | 1.2.0 (05/10/2026) |
 | Trading_Claude.py | 2.13.1 (16/10/2026) |
 | enviar_ordenes_ibkr.py | 1.5.0 (02/12/2026) |
