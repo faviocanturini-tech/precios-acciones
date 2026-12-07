@@ -364158,10 +364158,10 @@
           "fecha": "2026-12-07",
           "hora_analisis": "09:03:51",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 33.1,
           "precio_venta_sugerido": 34.13,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -364180,7 +364180,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=61.0, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=61.0, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Estocastico sobrecomprado 84.5 + 'Cerca de maximos' + descuento insuficiente -0.39%. Comprar en maximos sin descuento (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -364340,10 +364341,10 @@
           "fecha": "2026-12-07",
           "hora_analisis": "09:03:51",
           "ticker": "PLTR",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 174.72,
           "precio_venta_sugerido": 189.07,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S1",
@@ -364362,7 +364363,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S1 balance [NINGUNO CUMPLE 3%]",
-            "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=56.3, Patrón='Cerca de máximos', Cartera=2"
+            "razon_decision": "Compra por señal de slots 1-5 (venta bloqueada: ganancia insuficiente). RSI=56.3, Patrón='Cerca de máximos', Cartera=2",
+            "ajuste_claude": "comprar → esperar: Estocastico sobrecomprado 83.6 + 'Cerca de maximos'; nombre AI el dia que los AI caen por dudas de crecimiento + FOMC subida miercoles. -1.8% es compra de fuerza, no dip (Pasos 2.1/2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -364625,7 +364627,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-07 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Estocastico sobrecomprado 84.5 + 'Cerca de maximos' + descuento insuficiente -0.39%. Comprar en maximos sin descuento (Paso 2.5)."
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "PLTR",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Estocastico sobrecomprado 83.6 + 'Cerca de maximos'; nombre AI el dia que los AI caen por dudas de crecimiento + FOMC subida miercoles. -1.8% es compra de fuerza, no dip (Pasos 2.1/2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-04",
@@ -365086,10 +365113,10 @@
           "fecha": "2026-12-07",
           "hora_analisis": "09:04:32",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 401.21,
           "precio_venta_sugerido": 419.68,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -365107,7 +365134,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=56.5, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=56.5, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: SpaceX merger talks collapsed 07-dic: TSLA -9 a -12% premarket, Baird a Neutral target 475->375. Compra -2.3% se llena dentro de caida por catalizador fundamental negativo (Paso 0). Falling knife."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -365118,7 +365146,24 @@
           },
           "costo_estimado": 401.21
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-07 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "SpaceX merger talks collapsed 07-dic: TSLA -9 a -12% premarket, Baird a Neutral target 475->375. Compra -2.3% se llena dentro de caida por catalizador fundamental negativo (Paso 0). Falling knife."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-04",
@@ -365710,7 +365755,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-07 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-04",
@@ -366079,10 +366132,10 @@
           "fecha": "2026-12-07",
           "hora_analisis": "09:05:59",
           "ticker": "TSLA",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 401.21,
           "precio_venta_sugerido": 428.40000000000003,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S1",
@@ -366102,7 +366155,8 @@
             "razon_precio_venta": "Neutral: S1 balance [NINGUNO CUMPLE 3%]",
             "razon_decision": "Compra por señal de slots 1-5. RSI=56.5, Patrón='Cerca de máximos'",
             "ajuste_cantidad_venta": "Cantidad reducida de 4 a 0: solo 0 acción(es) alcanzan ganancia ≥3.0% al precio $428.40",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $404.21"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $404.21",
+            "ajuste_claude": "comprar → esperar: Mismo evento SpaceX: -9 a -12% premarket + downgrade. No promediar a la baja dentro de una caida por noticia fundamental (Paso 0). Ya hay 4 en cartera."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -366112,8 +366166,25 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-07 09:36",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "TSLA",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Mismo evento SpaceX: -9 a -12% premarket + downgrade. No promediar a la baja dentro de una caida por noticia fundamental (Paso 0). Ya hay 4 en cartera."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-04 09:36"
+  "ultima_actualizacion": "2026-12-07 09:36"
 }
