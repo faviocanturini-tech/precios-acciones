@@ -368971,10 +368971,10 @@
           "fecha": "2026-12-09",
           "hora_analisis": "09:03:59",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 33.14,
           "precio_venta_sugerido": 34.17,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -368992,7 +368992,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=64.0, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=64.0, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Descuento casi nulo (-0.39%) para comprar en maximos; estocastico 85.6 sobrecompra. Paso 2.5: descuento insuficiente. Dia FOMC con subida esperada 25pb."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -369078,10 +369079,10 @@
           "fecha": "2026-12-09",
           "hora_analisis": "09:03:59",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 114.05,
           "precio_venta_sugerido": 118.22,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S1",
@@ -369100,7 +369101,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=77.6, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=77.6, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 77.6 (>70 extremo) + estocastico 92.4, 'En maximos del periodo', cerca de resistencia; solo -1.70% de descuento. Paso 2.1/2.5: no comprar en sobrecompra extrema. Dia FOMC."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -369473,7 +369475,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-09 09:10",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Descuento casi nulo (-0.39%) para comprar en maximos; estocastico 85.6 sobrecompra. Paso 2.5: descuento insuficiente. Dia FOMC con subida esperada 25pb."
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 77.6 (>70 extremo) + estocastico 92.4, 'En maximos del periodo', cerca de resistencia; solo -1.70% de descuento. Paso 2.1/2.5: no comprar en sobrecompra extrema. Dia FOMC."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-08",
@@ -369750,10 +369777,10 @@
           "fecha": "2026-12-09",
           "hora_analisis": "09:04:43",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 654.01,
           "precio_venta_sugerido": 674.49,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -369772,7 +369799,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=59.6, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=59.6, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: 'En maximos del periodo' + estocastico 92.2 sobrecompra, solo -1.00% de descuento. Paso 2.5: descuento insuficiente en maximos. Dia FOMC con futuros a la baja."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -369970,7 +369998,24 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-09 09:10",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "'En maximos del periodo' + estocastico 92.2 sobrecompra, solo -1.00% de descuento. Paso 2.5: descuento insuficiente en maximos. Dia FOMC con futuros a la baja."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-08",
@@ -370549,7 +370594,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-09 09:10",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-08",
@@ -370728,10 +370781,10 @@
           "fecha": "2026-12-09",
           "hora_analisis": "09:06:14",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 654.01,
           "precio_venta_sugerido": 674.49,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S3",
           "slot_origen_venta": "S3",
@@ -370751,7 +370804,8 @@
             "razon_precio_compra": "Neutral: S3 balance",
             "razon_precio_venta": "Neutral: S3 balance",
             "razon_decision": "Compra por señal de slots 1-5. RSI=59.6, Patrón='En máximos del período'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $657.01"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $657.01",
+            "ajuste_claude": "comprar → esperar: 'En maximos del periodo' + estocastico 92.2 sobrecompra, solo -1.00% de descuento. Paso 2.5: descuento insuficiente en maximos. Dia FOMC (consistente con IBKR-UK Real)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -370953,8 +371007,25 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-09 09:10",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "'En maximos del periodo' + estocastico 92.2 sobrecompra, solo -1.00% de descuento. Paso 2.5: descuento insuficiente en maximos. Dia FOMC (consistente con IBKR-UK Real)."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-08 09:32"
+  "ultima_actualizacion": "2026-12-09 09:10"
 }
