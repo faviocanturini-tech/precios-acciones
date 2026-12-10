@@ -371382,10 +371382,10 @@
           "fecha": "2026-12-10",
           "hora_analisis": "09:04:06",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 32.78,
           "precio_venta_sugerido": 33.8,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S3",
@@ -371402,7 +371402,8 @@
             "slot_seleccionado_venta": "3.-CLAUDE-largo-nov",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S3 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=63.8, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=63.8, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Cerca de máximos (resist. 34.32), tend10d +56, pero descuento solo -0.40%: es comprar al cierre en zona de máximos durante un mercado en retroceso (SPY -1.96% 5d). Sin retroceso real (Paso 2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -371489,10 +371490,10 @@
           "fecha": "2026-12-10",
           "hora_analisis": "09:04:06",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 113.99,
           "precio_venta_sugerido": 118.16,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S1",
@@ -371512,7 +371513,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Tendencia alcista: S1 cercano",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=76.7, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=76.7, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: RSI 76.7 (sobrecompra), pegado a resistencia (115.96 vs 117.92), tend10d +84. Descuento -1.70% insuficiente para perseguir un techo sobrecomprado (Pasos 2.1/2.5)."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -371887,7 +371889,32 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-10 09:09",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Cerca de máximos (resist. 34.32), tend10d +56, pero descuento solo -0.40%: es comprar al cierre en zona de máximos durante un mercado en retroceso (SPY -1.96% 5d). Sin retroceso real (Paso 2.5)."
+          },
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 76.7 (sobrecompra), pegado a resistencia (115.96 vs 117.92), tend10d +84. Descuento -1.70% insuficiente para perseguir un techo sobrecomprado (Pasos 2.1/2.5)."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-09",
@@ -372391,7 +372418,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-10 09:09",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-09",
@@ -372977,7 +373012,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-10 09:09",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-09",
@@ -373389,8 +373432,16 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-10 09:09",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-09 09:10"
+  "ultima_actualizacion": "2026-12-10 09:09"
 }
