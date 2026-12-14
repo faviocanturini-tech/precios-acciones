@@ -376312,10 +376312,10 @@
           "fecha": "2026-12-14",
           "hora_analisis": "09:03:46",
           "ticker": "NDAQ",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 109.44,
           "precio_venta_sugerido": 115.09,
-          "cantidad_compra": 2,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S5",
@@ -376332,7 +376332,8 @@
             "slot_seleccionado_venta": "5.-Optimizado-nov30",
             "razon_precio_compra": "Tendencia alcista: S1 cercano",
             "razon_precio_venta": "RSI alto: S5 mayor ganancia",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=70.0, Patrón='Rango medio'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=70.0, Patrón='Rango medio'",
+            "ajuste_claude": "comprar → esperar: P98 historico (max) y RSI 70 en mercado bajista; descuento -1.70% insuficiente como retroceso real (Paso 2.5). El motor de maximos exige -5.09% (ver Paper); aplico el mismo criterio en TYBA."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -376709,7 +376710,24 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-14 09:13",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "NDAQ",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "P98 historico (max) y RSI 70 en mercado bajista; descuento -1.70% insuficiente como retroceso real (Paso 2.5). El motor de maximos exige -5.09% (ver Paper); aplico el mismo criterio en TYBA."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-11",
@@ -377179,10 +377197,10 @@
           "fecha": "2026-12-14",
           "hora_analisis": "09:04:28",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 678.4,
           "precio_venta_sugerido": 697.65,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S1",
@@ -377201,7 +377219,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Neutral: S5 balance",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=80.2, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=80.2, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 80.2 + estocastico 99.5, en maximos del periodo y a 0.1% de resistencia (688); tras +5.9% el viernes el descuento -1.30% es insuficiente (Paso 2.5). Mercado bajista (-70) y PPI 15-dic. Perseguir techo, no dip legitimo."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -377212,7 +377231,24 @@
           },
           "costo_estimado": 678.4
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-14 09:13",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 80.2 + estocastico 99.5, en maximos del periodo y a 0.1% de resistencia (688); tras +5.9% el viernes el descuento -1.30% es insuficiente (Paso 2.5). Mercado bajista (-70) y PPI 15-dic. Perseguir techo, no dip legitimo."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-11",
@@ -377798,7 +377834,15 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-14 09:13",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
+      }
     },
     {
       "fecha": "2026-12-11",
@@ -377984,10 +378028,10 @@
           "fecha": "2026-12-14",
           "hora_analisis": "09:05:43",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 678.4,
           "precio_venta_sugerido": 697.65,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S5",
           "slot_origen_venta": "S1",
@@ -378007,7 +378051,8 @@
             "razon_precio_compra": "Neutral: S5 balance",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
             "razon_decision": "Compra por señal de slots 1-5. RSI=80.2, Patrón='En máximos del período'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $681.40"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $681.40",
+            "ajuste_claude": "comprar → esperar: RSI 80.2 + estocastico 99.5, en maximos del periodo y a 0.1% de resistencia (688); descuento -1.30% insuficiente (Paso 2.5) en mercado bajista con PPI 15-dic."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -378212,8 +378257,25 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-14 09:13",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 80.2 + estocastico 99.5, en maximos del periodo y a 0.1% de resistencia (688); descuento -1.30% insuficiente (Paso 2.5) en mercado bajista con PPI 15-dic."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-10 09:09"
+  "ultima_actualizacion": "2026-12-14 09:13"
 }
