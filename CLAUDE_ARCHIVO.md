@@ -281,6 +281,12 @@
 
 ---
 
+## Tareas Completadas - Diciembre 2026
+
+- [x] **18/12/2026**: **Sin sync de IBKR no hay Slot 6 ni envío de órdenes.** El token Flex Real venció el 17/12 y el Slot 6 de IBKR-UK Real del 17 y 18/12 se generó y aprobó con posiciones del 16/12: `verificar_calidad_sync_ibkr` toleraba 2 días y solo avisaba. Nuevo `estado_sync_ibkr.py` (regla única, causa y solución); `sync_ibkr_flex.py` v1.11.0 registra cada intento en `data/estado_sync_ibkr_{real,paper}.json`, escribe el error antes del diálogo modal (que colgaba la tarea 10 min) y oculta el token; `Trading_Claude.py` v2.14.0 reintenta 1 vez y sale con código 9; `ejecutar_slot6_todas_plataformas.py`, `run_slot6_cmd.py` y `verificar_slot6.py` muestran la causa y siguen con las demás plataformas; `enviar_ordenes_ibkr.py` v1.6.0 y `mcp_trading_server.py` v1.1.0 bloquean el Slot 6. 7 tests nuevos (`TestEstadoSyncIBKR`).
+
+---
+
 ## Tareas Completadas - Octubre 2026
 
 - [x] **16/10/2026**: **Onboarding de SPCX** (sin parámetros desde su alta: el Slot 6 lo excluía y no podía proponer ventas de las 7 acciones en TYBA). Pasos 3-7 del onboarding (sin el paso 2: sus 87 días de precios ya estaban en el CSV, que quedó idéntico); historial corto (salida a bolsa 12-jun-2026). Parámetros S1-S5: compra −0.8% a −1.2%, venta +0.7% a +1.5%, gan.mín 2.3–3.0%, múltiples 5/2, **límite 5**. Sigue en TYBA Real e IBKR-UK Paper. En TYBA hay 7 acciones (> límite): solo ventas hasta bajar de 5. **Recalcular a mediados de diciembre 2026** (6 meses de historial).

@@ -36,7 +36,7 @@ USO:
     python Trading_Claude.py --recopilar-datos
 
 AUTOR: Claude (Anthropic)
-VERSION: 2.13.1
+VERSION: 2.14.0
 FECHA: 02-07-2026
 """
 
@@ -2739,6 +2739,17 @@ def ejecutar_analisis_diario(plataforma='IBKR-UK', modo='Real', fecha_override=N
     print(f"Fecha/Hora: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print()
 
+    # (18/12/2026) Sin sync vigente de IBKR NO se genera el análisis: se haría con
+    # posiciones viejas. Regla única en estado_sync_ibkr.py (reintenta el sync 1 vez).
+    sync_usado = None
+    if plataforma == 'IBKR-UK':
+        from estado_sync_ibkr import asegurar_sync, texto_bloqueo, CODIGO_SIN_SYNC
+        _estado_sync = asegurar_sync(modo)
+        if not _estado_sync['ok']:
+            print("\n" + texto_bloqueo(_estado_sync) + "\n", flush=True)
+            sys.exit(CODIGO_SIN_SYNC)
+        sync_usado = {'fecha': _estado_sync['ultimo_sync'], 'vigente': True}
+
     # Mostrar guía de análisis obligatoria
     mostrar_guia_analisis()
 
@@ -2917,6 +2928,8 @@ def ejecutar_analisis_diario(plataforma='IBKR-UK', modo='Real', fecha_override=N
         'contexto_global': contexto_global,
         'decisiones_tickers': decisiones_dia
     }
+    if sync_usado:
+        nueva_entrada['sync_ibkr'] = sync_usado   # lo exige enviar_ordenes_ibkr.py
 
     # Si hay fecha_override, actualizar entrada existente (no duplicar)
     if fecha_override:

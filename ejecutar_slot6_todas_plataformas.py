@@ -3,7 +3,7 @@
 Ejecuta el análisis Slot 6 (Trading_Claude.py) para todas las plataformas
 y modos configurados en tickers_descarga.json que tengan tickers activos.
 
-Versión: 1.5.0 (02/12/2026) - corte fuera de horario (>= 11:00 NY, código 8)
+Versión: 1.6.0 (18/12/2026) - IBKR sin sincronizar: no se genera esa cuenta (código 9)
 
 Uso:
     python ejecutar_slot6_todas_plataformas.py [--force]
@@ -302,8 +302,10 @@ def main():
         print(f"  - {plat} / {modo}")
     print()
 
+    from estado_sync_ibkr import CODIGO_SIN_SYNC, evaluar_sync, texto_bloqueo
     MAX_REINTENTOS = 3
     errores = []
+    sin_sync = []   # modos de IBKR-UK bloqueados por falta de sync
     for plat, modo in combinaciones:
         print(f"\n{'='*60}")
         print(f"Analizando: {plat} / {modo}")
@@ -317,6 +319,7 @@ def main():
         ]
 
         ok = False
+        bloqueada = False
         for intento in range(1, MAX_REINTENTOS + 1):
             # Primer intento: respetar flag --force del usuario
             # Reintentos: siempre con --force para forzar regeneración
@@ -348,6 +351,13 @@ def main():
                 print("#" * 64)
                 sys.exit(4)
 
+            # Exit code 9 = IBKR sin sincronizar (Trading_Claude ya reintentó el sync).
+            # Solo se bloquea esta cuenta; las demás plataformas continúan.
+            if result.returncode == CODIGO_SIN_SYNC:
+                bloqueada = True
+                sin_sync.append(modo)
+                break
+
             # Verificar exit code Y que el resultado se haya guardado realmente
             if result.returncode == 0 and resultado_guardado(plat, modo, hoy_str):
                 ok = True
@@ -359,16 +369,22 @@ def main():
             else:
                 print(f"[WARN] Exit code 0 pero sin resultado en decisiones_claude.json — reintentando")
 
-        if not ok:
+        if not ok and not bloqueada:
             errores.append(f"{plat}/{modo}")
             print(f"[ERROR] {plat}/{modo} no generó resultado después de {MAX_REINTENTOS} intentos")
 
     print("\n" + "=" * 60)
-    if errores:
-        print(f"COMPLETADO CON ERRORES: {', '.join(errores)}")
-        alertar_plataformas_faltantes(errores, hoy_str)
-        generar_mensaje_claude_ai()
-        sys.exit(1)
+    if errores or sin_sync:
+        if errores:
+            print(f"COMPLETADO CON ERRORES: {', '.join(errores)}")
+        estados = [evaluar_sync(m) for m in sin_sync]
+        for r in estados:
+            print(texto_bloqueo(r))
+        alertar_plataformas_faltantes(
+            errores + [f"IBKR-UK/{r['modo']} (sin sincronizar: {r['causa']})" for r in estados], hoy_str)
+        if "Real" not in sin_sync:
+            generar_mensaje_claude_ai()
+        sys.exit(1 if errores else CODIGO_SIN_SYNC)
     else:
         print(f"ANALISIS COMPLETADO PARA {len(combinaciones)} PLATAFORMAS")
     print("=" * 60)

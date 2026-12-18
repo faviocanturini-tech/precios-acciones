@@ -327,7 +327,9 @@ PROMPT_REVISION = (
     "2) Prepara un archivo de ajustes JSON y ejecuta "
     "python revisar_y_aprobar_slot6.py --aprobar --modelo claude-opus-4-8 --ajustes <archivo>. "
     "3) Verifica con python revisar_y_aprobar_slot6.py --estado. "
-    "NO termines hasta que revision_claude.aprobado=true en TODAS las plataformas."
+    "NO termines hasta que revision_claude.aprobado=true en TODAS las plataformas generadas hoy. "
+    "Si falta IBKR-UK por no estar sincronizado, es un bloqueo intencional: NO lo generes ni lo "
+    "corrijas, aprueba solo las plataformas que si tienen analisis de hoy."
 )
 
 def _correr_revision_claude():
@@ -411,10 +413,13 @@ def main():
             print()
             programar_cierre_ventana()
             return
-        mecanico_ok = (r1.returncode == 0)
+        # 9 = alguna cuenta de IBKR sin sincronizar: el resto si se genero y se revisa.
+        mecanico_ok = (r1.returncode in (0, 9))
         data_desactualizada = (r1.returncode == 3)  # DATA DE PRECIOS DESACTUALIZADA
         print("  " + "-" * 56)
-        if mecanico_ok:
+        if r1.returncode == 9:
+            print("  [1/2] Analisis mecanico PARCIAL: IBKR sin sincronizar (ver causa arriba).")
+        elif mecanico_ok:
             print("  [1/2] Analisis mecanico OK (borrador generado).")
         elif data_desactualizada:
             print("  [1/2] CANCELADO: DATA DE PRECIOS DESACTUALIZADA (ver aviso arriba).")
@@ -485,6 +490,13 @@ def main():
     print()
     print("=" * 70)
     hubo_error = True  # solo el estado OK cierra la ventana sola
+    from estado_sync_ibkr import ibkr_bloqueados_hoy, texto_bloqueo
+    bloqueados = ibkr_bloqueados_hoy()
+    for r in bloqueados:
+        print(texto_bloqueo(r))
+    if bloqueados:
+        print("  Cuando el sync funcione, repetir el Slot 6 antes de las 11:00 NY.")
+        print("=" * 70)
     if not SOLO_REVISION and data_desactualizada:
         print("  ESTADO: CANCELADO - DATA DE PRECIOS DESACTUALIZADA")
         print("  No se generaron decisiones (no se corrio sobre datos viejos).")
@@ -505,6 +517,10 @@ def main():
         print("  ESTADO: BORRADOR GENERADO, PERO LA REVISION DE CLAUDE FALLO")
         print(f"  Revisa el detalle en: data\\{LOG_CLAUDE.name}")
         print("  Luego reintenta:  python run_slot6_cmd.py --solo-revision")
+    elif bloqueados:
+        cuentas = ", ".join(f"IBKR-UK {r['modo']}" for r in bloqueados)
+        print(f"  ESTADO: INCOMPLETO - SIN ANALISIS PARA {cuentas} (NO SINCRONIZADO)")
+        print("  Las demas plataformas tienen revision y sello de Claude.")
     else:
         print("  ESTADO: OK - ANALISIS CON REVISION Y SELLO DE CLAUDE")
         hubo_error = False

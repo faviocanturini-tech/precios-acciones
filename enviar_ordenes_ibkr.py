@@ -23,6 +23,8 @@ from datetime import datetime
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+from estado_sync_ibkr import evaluar_sync, problema_slot6
+
 # Configuración de rutas
 SCRIPT_DIR = Path(__file__).parent
 DATA_DIR = SCRIPT_DIR / "data"
@@ -607,19 +609,32 @@ def crear_interfaz():
 
     # Aviso si no hay análisis Slot 6 completo de HOY (02/12/2026). Sin esto, el
     # envío tomaba la decisión más reciente aunque fuera de otro día.
-    faltan = faltantes_slot6_hoy()
+    # La falta de análisis la avisa 'problemas' (abajo) con su causa; acá queda la falta de sello.
+    faltan = [f for f in faltantes_slot6_hoy() if "sin análisis" not in f]
     if faltan:
         root.withdraw()
         continuar = messagebox.askyesno(
             "⚠ Slot 6 sin análisis completo de hoy",
             "No hay un análisis completo del Slot 6 de hoy "
             f"({datetime.now().strftime('%d/%m/%Y')}):\n\n• " + "\n• ".join(faltan) +
-            "\n\nSi continuás, las señales del Slot 6 pueden ser de otro día.\n\n"
+            "\n\nSi continuás, son señales sin la revisión de Claude.\n\n"
             "¿Deseás continuar?",
             icon="warning", parent=root)
         if not continuar:
             root.destroy()
             return
+        root.deiconify()
+
+    # (18/12/2026) IBKR sin sincronizar o Slot 6 hecho con posiciones viejas: avisar la
+    # causa al abrir. El envío del Slot 6 se bloquea más abajo, en enviar_ordenes().
+    problemas = [(m, problema_slot6(m)) for m in ("Real", "Paper")]
+    problemas = [f"IBKR-UK {m}\n{p}" for m, p in problemas if p]
+    if problemas:
+        root.withdraw()
+        messagebox.showwarning(
+            "⛔ Slot 6 bloqueado en IBKR",
+            "No se podrán enviar órdenes del Slot 6 en:\n\n" + "\n\n".join(problemas) +
+            "\n\nLos slots 1-5 siguen disponibles.", parent=root)
         root.deiconify()
 
     # Frame principal
@@ -860,6 +875,23 @@ def crear_interfaz():
         if not ordenes_a_enviar:
             messagebox.showinfo("Info", "No hay órdenes para los tickers seleccionados.")
             return
+
+        # Candado del sync (18/12/2026): el Slot 6 no se envía sin sync vigente ni con un
+        # análisis de otro día o hecho con posiciones viejas. Slots 1-5: decide el usuario.
+        modo_sync = "Paper" if modo_var.get() == "paper" else "Real"
+        if slot_var.get() == "6":
+            problema = problema_slot6(modo_sync)
+            if problema:
+                messagebox.showerror("⛔ Envío bloqueado",
+                    f"No se enviaron órdenes del Slot 6 a IBKR-UK {modo_sync}.\n\n{problema}")
+                return
+        else:
+            est = evaluar_sync(modo_sync)
+            if not est['ok'] and not messagebox.askyesno("⚠ IBKR sin sincronizar",
+                    f"IBKR-UK {modo_sync} no está sincronizado: las cantidades pueden ser viejas.\n\n"
+                    f"Causa: {est['causa']}\nÚltimo sync correcto: {est['ultimo_sync'] or 'ninguno'}\n"
+                    f"Solución: {est['solucion']}\n\n¿Enviar igual?", icon="warning", default="no"):
+                return
 
         # Candado Slot 6: exigir el sello de aprobación de Claude antes de enviar
         if slot_var.get() == "6":

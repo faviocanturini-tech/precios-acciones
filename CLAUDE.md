@@ -364,6 +364,12 @@ existe = len(hoy) > 0
 - Entre 10:00 y 11:00 NY: Preguntar si desea ejecutar de todas formas
 - **Desde las 11:00 NY: NO se ejecuta** (corte automático en `ejecutar_slot6_todas_plataformas.py` y `run_slot6_cmd.py`, código 8 "FUERA DE HORARIO"; regla única en `fuera_de_horario_slot6()`, constante `HORA_LIMITE_NY=11`)
 
+**Sync de IBKR obligatorio (18/12/2026):**
+- Sin sync vigente **NO se genera** el Slot 6 de IBKR-UK (Real y Paper por separado); TYBA y TRII continúan. `Trading_Claude.py` reintenta el sync 1 vez y, si falla, sale con código 9 e indica la causa (token Flex vencido, sin internet, sync colgado...). La ventana CMD queda abierta.
+- Vigente = sync Flex de **hoy**, o sync TWS posterior al cierre del día hábil anterior. Regla única en `estado_sync_ibkr.py`. Diagnóstico: `python estado_sync_ibkr.py`.
+- "Enviar Órdenes a IBKR" **bloquea** el Slot 6 sin sync vigente, sin análisis de hoy o si el análisis no registra un sync vigente (`sync_ibkr.vigente`). Slots 1-5: avisa y pregunta. El MCP (`get_slot6_orders`) tampoco entrega órdenes.
+- Es un bloqueo intencional: Claude NO debe saltearlo ni generar IBKR por otra vía. Avisar la causa al usuario.
+
 **Otras reglas del flujo (02/12/2026):**
 - La ventana CMD del Slot 6 (`run_slot6_cmd.py`) se cierra sola **15 min** después de terminar si el estado es OK, feriado o fuera de horario. Con error queda abierta.
 - "Enviar Órdenes a IBKR" avisa al abrir si IBKR-UK Paper/Real no tiene análisis Slot 6 **de hoy** con sello de Claude, y pregunta si continuar.
@@ -638,6 +644,7 @@ python test_integridad_datos.py
 | `TestParseIBKRExecTime` | Parsing de fechas IBKR en múltiples formatos |
 | `TestValidacionArchivosJSON` | Archivos JSON existen y tienen estructura válida |
 | `TestConsistenciaFechas` | Formato de fechas YYYY-MM-DD |
+| `TestEstadoSyncIBKR` | Sin sync vigente de IBKR no hay Slot 6 ni envío, y se indica la causa |
 
 **Ejecutar ambos tests antes de commit:**
 ```bash
@@ -748,6 +755,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | `Trading_Claude.py` | Slot 6 - Genera decisiones MECÁNICAS (borrador, sin juicio) |
 | `revisar_y_aprobar_slot6.py` | Slot 6 - Revisión y APROBACIÓN de Claude tras el script (Paso B) |
 | `alertas_sistema.py` | Chequeos compartidos (GUI y `--revisar`): slots 1-5 vencidos y autostash de git no reaplicado |
+| `estado_sync_ibkr.py` | Regla única: ¿IBKR-UK está sincronizado? Causa y solución si no lo está |
 | `enviar_ordenes_ibkr.py` | Envío de órdenes a IBKR |
 | `Cerrar_Envio_Ordenes.bat` | Cierra solo la ventana "Enviar Órdenes a IBKR" (por título), aunque esté colgada |
 | `simular_rendimiento_slots.py` | Simulación de rendimiento |
@@ -758,7 +766,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | `recalcular_analisis_todos.py` | Recalcula análisis 12m de TODOS los tickers (paso 3+4 en lote, paralelo). Botón "Recalcular Analisis 12m" en Parámetros Activos |
 | `onboarding_nuevo_ticker.py` | Proceso completo de onboarding para nuevos tickers |
 | `test_reglas_negocio.py` | Tests de reglas de negocio (33 tests) |
-| `test_integridad_datos.py` | Tests de integridad de datos (18 tests) |
+| `test_integridad_datos.py` | Tests de integridad de datos (25 tests) |
 | `monitor_precios_intraday.py` | Monitoreo intraday para compras/ventas escalonadas |
 
 ---
@@ -782,8 +790,8 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | Analisis_de_Acciones.py | 2.12.0 (04/12/2026) |
 | onboarding_nuevo_ticker.py | 1.3.0 (05/12/2026) |
 | automatizar_trading.py | 1.2.0 (05/10/2026) |
-| Trading_Claude.py | 2.13.1 (16/10/2026) |
-| enviar_ordenes_ibkr.py | 1.5.0 (02/12/2026) |
+| Trading_Claude.py | 2.14.0 (18/12/2026) |
+| enviar_ordenes_ibkr.py | 1.6.0 (18/12/2026) |
 | sync_ibkr_automatico.py | 1.5.0 (05/10/2026) |
 | descargar_precios_cloud.py | 1.4.3 (26/10/2026) |
 | comparar_slots_rentabilidad.py | 1.0.0 (01/03/2026) |
@@ -791,13 +799,14 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | calcular_slot_5.py | 1.0.0 (01/03/2026) |
 | recalcular_analisis_todos.py | 1.2.0 (04/12/2026) |
 | test_reglas_negocio.py | 1.1.0 (05/10/2026) |
-| test_integridad_datos.py | 1.0.0 (20/03/2026) |
+| test_integridad_datos.py | 1.1.0 (18/12/2026) |
 | monitor_precios_intraday.py | 1.4.0 (16/10/2026) |
 | revisar_y_aprobar_slot6.py | 1.5.0 (17/11/2026) |
 | alertas_sistema.py | 1.0.0 (16/11/2026) |
-| ejecutar_slot6_todas_plataformas.py | 1.5.0 (02/12/2026) |
-| run_slot6_cmd.py | 1.1.0 (02/12/2026) |
-| sync_ibkr_flex.py | 1.10.0 (05/10/2026) |
+| estado_sync_ibkr.py | 1.0.0 (18/12/2026) |
+| ejecutar_slot6_todas_plataformas.py | 1.6.0 (18/12/2026) |
+| run_slot6_cmd.py | 1.2.0 (18/12/2026) |
+| sync_ibkr_flex.py | 1.11.0 (18/12/2026) |
 | calcular_rentabilidad_real.py | 1.1.1 (26/09/2026) |
 
 **Dependencias**: yfinance, pandas, scipy, openpyxl, numpy, matplotlib, ib_insync

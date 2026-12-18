@@ -5,8 +5,8 @@ mcp_trading_server.py - MCP server local para Claude Desktop
 Expone las decisiones del Slot 6 y el estado de cartera como herramientas
 que Claude Desktop puede usar junto con la integración IBKR.
 
-Versión: 1.0.0
-Fecha: 26/06/2026
+Versión: 1.1.0
+Fecha: 18/12/2026 (no entrega órdenes si IBKR-UK Real no está sincronizado)
 """
 
 import json
@@ -17,6 +17,8 @@ from pathlib import Path
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp import types
+
+from estado_sync_ibkr import problema_slot6
 
 BASE = Path(__file__).parent
 DECISIONES_FILE = BASE / "data" / "decisiones_claude.json"
@@ -58,6 +60,11 @@ async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
 
 
 def _get_slot6_orders() -> str:
+    problema = problema_slot6("Real")
+    if problema:
+        return ("SLOT 6 BLOQUEADO para IBKR-UK Real: no hay órdenes válidas para enviar.\n"
+                f"{problema}\nNo usar órdenes de análisis anteriores.")
+
     if not DECISIONES_FILE.exists():
         return "No decisions file found."
 

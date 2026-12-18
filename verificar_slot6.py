@@ -51,6 +51,13 @@ def verificar_completitud(done_dict):
     ]
     done = set(done_dict.keys())
     faltantes = [f"{p}/{m}" for (p, m) in esperadas if (p, m) not in done]
+    # Si falta IBKR por no estar sincronizado, decir la causa (18/12/2026)
+    try:
+        from estado_sync_ibkr import ibkr_bloqueados_hoy
+        causas = {f"IBKR-UK/{r['modo']}": r['causa'] for r in ibkr_bloqueados_hoy()}
+        faltantes = [f"{x} (sin sincronizar: {causas[x]})" if x in causas else x for x in faltantes]
+    except Exception:
+        pass
 
     try:
         if faltantes:

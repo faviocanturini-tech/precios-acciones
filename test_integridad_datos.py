@@ -325,6 +325,93 @@ class TestConsistenciaFechas(unittest.TestCase):
                 f"Fecha inválida aceptada: {fecha}")
 
 
+class TestEstadoSyncIBKR(unittest.TestCase):
+    """(18/12/2026) Sin sync vigente de IBKR no hay Slot 6 ni envío, y se dice la causa.
+    Usa una carpeta temporal y fechas fijas: no toca data/ ni contacta a IBKR."""
+
+    AHORA = datetime(2026, 12, 18, 9, 5)   # viernes
+
+    def setUp(self):
+        import tempfile
+        import estado_sync_ibkr as es
+        self.es, self.orig = es, es.DATA_DIR
+        self.tmp = tempfile.TemporaryDirectory()
+        es.DATA_DIR = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.es.DATA_DIR = self.orig
+        self.tmp.cleanup()
+
+    def _guardar(self, nombre, datos):
+        (self.es.DATA_DIR / nombre).write_text(json.dumps(datos), encoding='utf-8')
+
+    def _sync(self, fecha, modo='real', flex=True):
+        bloque = {'fecha': fecha, 'posiciones': {'PLTR': 5}}
+        if flex:
+            bloque['notas'] = 'Sincronizado via Flex Web Service (automatico)'
+        self._guardar('historial_operaciones.json',
+                      {'config_plataformas': {'IBKR-UK': {f'ultimo_sync_{modo}': bloque}}})
+
+    def _intento(self, estado, error='', fecha='2026-12-18 07:58', modo='real'):
+        self._guardar(f'estado_sync_ibkr_{modo}.json', {'estado': estado, 'error': error, 'fecha': fecha})
+
+    def _analisis(self, fecha='2026-12-18', sync={'fecha': '2026-12-18 07:58', 'vigente': True}):
+        e = {'plataforma': 'IBKR-UK', 'modo': 'Real', 'fecha_trading': fecha, 'decisiones_tickers': [{}]}
+        if sync:
+            e['sync_ibkr'] = sync
+        self._guardar('decisiones_claude.json', {'decisiones': [e]})
+
+    def test_sync_de_hoy_permite(self):
+        self._sync('2026-12-18 07:58')
+        self._analisis()
+        self.assertTrue(self.es.evaluar_sync('Real', self.AHORA)['ok'])
+        self.assertIsNone(self.es.problema_slot6('Real', self.AHORA))
+
+    def test_token_vencido_bloquea_con_causa(self):
+        self._sync('2026-12-16 07:58')
+        self._intento('error', 'RuntimeError: IBKR rechazó el request: Token has expired.')
+        self._analisis()
+        r = self.es.evaluar_sync('Real', self.AHORA)
+        self.assertFalse(r['ok'])
+        self.assertIn('VENCIDO', r['causa'])
+        self.assertIn('token nuevo', r['solucion'])
+        self.assertIn('VENCIDO', self.es.problema_slot6('Real', self.AHORA))
+
+    def test_sin_internet_y_token_oculto(self):
+        err = self.es.ocultar_token("ConnectionError: getaddrinfo failed url: /Send?t=123456&q=99")
+        self.assertNotIn('123456', err)
+        self.assertIn('conexión', self.es.explicar_error(err, 'Real')[0])
+
+    def test_colgado_y_no_ejecutado(self):
+        self._sync('2026-12-17 07:58')
+        self.assertIn('no se ejecutó', self.es.evaluar_sync('Real', self.AHORA)['causa'])
+        self._intento('en_curso')
+        self.assertIn('no terminó', self.es.evaluar_sync('Real', self.AHORA)['causa'])
+
+    def test_tws_posterior_al_cierre_anterior(self):
+        self._sync('2026-12-17 19:13', 'paper', flex=False)
+        self.assertTrue(self.es.evaluar_sync('Paper', self.AHORA)['ok'])
+        self._sync('2026-12-17 14:00', 'paper', flex=False)
+        self.assertFalse(self.es.evaluar_sync('Paper', self.AHORA)['ok'])
+        # lunes: vale el sync TWS del viernes tras el cierre; Flex del viernes no
+        lunes = datetime(2026, 12, 21, 9, 5)
+        self._sync('2026-12-18 16:05', 'paper', flex=False)
+        self.assertTrue(self.es.evaluar_sync('Paper', lunes)['ok'])
+        self._sync('2026-12-18 16:05', 'paper', flex=True)
+        self.assertFalse(self.es.evaluar_sync('Paper', lunes)['ok'])
+
+    def test_analisis_viejo_o_sin_sync_no_se_envia(self):
+        self._sync('2026-12-18 10:52')
+        self._analisis(fecha='2026-12-17')
+        self.assertIn('No hay análisis', self.es.problema_slot6('Real', self.AHORA))
+        self._analisis(sync=None)
+        self.assertIn('sync vigente', self.es.problema_slot6('Real', self.AHORA))
+
+    def test_historial_ilegible_bloquea(self):
+        (self.es.DATA_DIR / 'historial_operaciones.json').write_text('{roto', encoding='utf-8')
+        self.assertFalse(self.es.evaluar_sync('Real', self.AHORA)['ok'])
+
+
 def run_tests():
     """Ejecuta todos los tests de integridad."""
     print("=" * 70)
@@ -343,6 +430,7 @@ def run_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestParseIBKRExecTime))
     suite.addTests(loader.loadTestsFromTestCase(TestValidacionArchivosJSON))
     suite.addTests(loader.loadTestsFromTestCase(TestConsistenciaFechas))
+    suite.addTests(loader.loadTestsFromTestCase(TestEstadoSyncIBKR))
 
     # Ejecutar tests
     runner = unittest.TextTestRunner(verbosity=2)

@@ -10,8 +10,11 @@ Uso:
     python sync_ibkr_flex.py --dry-run    # Solo muestra, no guarda ni commitea
     python sync_ibkr_flex.py --no-push    # Guarda pero no hace git push
 
-Versión: 1.10.0
-Fecha: 05/10/2026
+Versión: 1.11.0
+Fecha: 18/12/2026
+
+v1.11.0: registra resultado y causa de cada intento (estado_sync_ibkr.py), escribe el
+         error en el log ANTES del diálogo, oculta el token y agrega --sin-dialogo.
 
 v1.10.0: historial_lock + escritura atómica (incidente 05/10/2026: syncs Real y Paper
          escribieron el historial a la vez y lo corrompieron).
@@ -48,6 +51,7 @@ except ImportError:
 # Lock + escritura atómica del historial (incidente 05/10/2026: los syncs Real y
 # Paper escribieron historial_operaciones.json a la vez y lo corrompieron).
 from git_utils import historial_lock, escribir_json_atomico
+from estado_sync_ibkr import registrar_intento, ocultar_token
 
 # Rutas
 HISTORIAL_FILE  = Path("data/historial_operaciones.json")
@@ -819,6 +823,8 @@ def main():
     parser.add_argument('--paper',    action='store_true',
                         help='Sincroniza la cuenta PAPER (usa config_flex_ibkr_paper.json). '
                              'Sin este flag sincroniza REAL.')
+    parser.add_argument('--sin-dialogo', action='store_true',
+                        help='No abre ventanas (lo usa el Slot 6 al reintentar el sync)')
     parser.add_argument('--mostrar-dialogo', action='store_true',
                         help='(interno) Muestra el diálogo desde el payload temporal y sale')
     args = parser.parse_args()
@@ -869,6 +875,9 @@ def main():
     print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 55)
 
+    if not args.dry_run:
+        registrar_intento(MODO, 'en_curso')   # si el proceso muere, queda constancia
+
     try:
         token, query_id = cargar_config()
         print(f"  Query ID: {query_id}\n")
@@ -895,6 +904,8 @@ def main():
                                            cash_por_moneda=cash_por_moneda,
                                            stocks_por_moneda=stocks_por_moneda,
                                            net_liq_base=net_liq_base) or []
+            if not args.dry_run:
+                registrar_intento(MODO, 'ok')
 
             if not args.dry_run and not args.no_push:
                 marca("\n[4/4] Commiteando a GitHub...")
@@ -903,22 +914,29 @@ def main():
         marca(f"\n[OK] Sync completado exitosamente (total {time.time() - _T0:.1f}s)")
 
         fecha_sync = datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M NY')
-        marca("  Lanzando diálogo en proceso independiente...")
-        lanzar_dialogo_desacoplado(posiciones, cash, currency, fecha_sync,
-                                   dry_run=args.dry_run, discrepancias=discrepancias)
+        if not args.sin_dialogo:
+            marca("  Lanzando diálogo en proceso independiente...")
+            lanzar_dialogo_desacoplado(posiciones, cash, currency, fecha_sync,
+                                       dry_run=args.dry_run, discrepancias=discrepancias)
 
     except Exception as e:
+        # Registrar ANTES del diálogo: es modal y, si nadie lo cierra, Windows mata la
+        # tarea a los 10 min y la causa se perdía (18/12/2026).
+        error = ocultar_token(f"{type(e).__name__}: {e}")
+        print(f"\n[ERROR] {error}", flush=True)
+        if not args.dry_run:
+            registrar_intento(MODO, 'error', error)
+        if args.sin_dialogo:
+            sys.exit(1)
         # Mostrar error también en diálogo
         try:
             import tkinter.messagebox as mb
             import tkinter as tk
             root = tk.Tk(); root.withdraw()
-            mb.showerror("IBKR Sync - Error", f"El sync falló:\n\n{e}")
+            mb.showerror("IBKR Sync - Error", f"El sync {MODO} falló:\n\n{error}")
             root.destroy()
         except Exception:
             pass
-        print(f"\n[ERROR] {e}")
-        import sys
         sys.exit(1)
 
 
