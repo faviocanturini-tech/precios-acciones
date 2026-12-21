@@ -16,10 +16,13 @@ Uso:
     python monitor_precios_intraday.py              # Modo normal
     python monitor_precios_intraday.py --test       # Modo test (sin enviar órdenes)
     python monitor_precios_intraday.py --once       # Ejecutar una vez y salir
+    python monitor_precios_intraday.py --verificar-slot6   # Solo dice si puede iniciar (0=sí, 10=no)
+
+No inicia sin el análisis del Slot 6 de HOY aprobado (salvo --test, que no envía órdenes).
 
 Autor: Sistema de Trading
-Versión: 1.4.0
-Fecha: 16/10/2026
+Versión: 1.5.0
+Fecha: 21/12/2026
 """
 
 import json
@@ -44,6 +47,8 @@ try:
     from zoneinfo import ZoneInfo
 except ImportError:
     ZoneInfo = None
+
+from estado_sync_ibkr import motivo_sin_slot6
 
 # =============================================================================
 # CONFIGURACIÓN
@@ -1264,6 +1269,21 @@ def procesar_ticker(ib, ticker, estado, modo_test=False, mercado_alcista=False):
     return operacion_realizada
 
 
+def bloqueado_sin_slot6():
+    """(21/12/2026) Los niveles de compra/venta dependen del Slot 6 de hoy (ganancia mínima
+    y límite dinámico). Sin él, el monitor usaba 3% fijo: ahora no opera. Devuelve True
+    y muestra la causa si no hay análisis de hoy aprobado."""
+    motivo = motivo_sin_slot6(MODO)
+    if not motivo:
+        return False
+    log("=" * 60, "ERROR")
+    log(f"MONITOR INTRADAY NO INICIADO ({PLATAFORMA} {MODO})", "ERROR")
+    log(f"Causa: {motivo}", "ERROR")
+    log("Cuando haya análisis aprobado, el watchdog lo inicia solo (revisa cada 10 min).", "ERROR")
+    log("=" * 60, "ERROR")
+    return True
+
+
 def ejecutar_monitoreo(modo_test=False, una_vez=False):
     """
     Loop principal de monitoreo.
@@ -1286,6 +1306,10 @@ def ejecutar_monitoreo(modo_test=False, una_vez=False):
         log("El monitor intraday NO se ejecuta en días feriados.")
         log("=" * 60)
         return
+
+    if not modo_test and bloqueado_sin_slot6():
+        return
+    fecha_slot6 = hoy_str
 
     # Obtener tickers dinámicamente al inicio
     tickers_monitoreo = obtener_tickers_a_monitorear()
@@ -1313,6 +1337,13 @@ def ejecutar_monitoreo(modo_test=False, una_vez=False):
 
                 time.sleep(INTERVALO_SEGUNDOS)
                 continue
+
+            # Si quedó abierto de un día para otro, exigir el Slot 6 del día nuevo
+            hoy_ciclo = datetime.now().strftime("%Y-%m-%d")
+            if hoy_ciclo != fecha_slot6:
+                if not modo_test and bloqueado_sin_slot6():
+                    break
+                fecha_slot6 = hoy_ciclo
 
             # Cargar estado
             estado = cargar_estado_monitoreo()
@@ -1370,6 +1401,9 @@ def ejecutar_monitoreo(modo_test=False, una_vez=False):
 # =============================================================================
 
 if __name__ == "__main__":
+    if "--verificar-slot6" in sys.argv:   # lo usa watchdog_monitor.ps1 antes de abrir la ventana
+        sys.exit(10 if bloqueado_sin_slot6() else 0)
+
     modo_test = "--test" in sys.argv
     una_vez = "--once" in sys.argv
 

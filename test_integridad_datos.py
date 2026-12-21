@@ -407,6 +407,18 @@ class TestEstadoSyncIBKR(unittest.TestCase):
         self._analisis(sync=None)
         self.assertIn('sync vigente', self.es.problema_slot6('Real', self.AHORA))
 
+    def test_monitor_requiere_slot6_aprobado(self):
+        self._sync('2026-12-18 07:58')
+        self.assertIn('No hay análisis', self.es.motivo_sin_slot6('Real', self.AHORA))
+        self._analisis(fecha='2026-12-17')
+        self.assertIn('No hay análisis', self.es.motivo_sin_slot6('Real', self.AHORA))
+        self._analisis()
+        self.assertIn('aprobación', self.es.motivo_sin_slot6('Real', self.AHORA))
+        d = json.loads((self.es.DATA_DIR / 'decisiones_claude.json').read_text(encoding='utf-8'))
+        d['decisiones'][0]['revision_claude'] = {'aprobado': True}
+        self._guardar('decisiones_claude.json', d)
+        self.assertIsNone(self.es.motivo_sin_slot6('Real', self.AHORA))
+
     def test_historial_ilegible_bloquea(self):
         (self.es.DATA_DIR / 'historial_operaciones.json').write_text('{roto', encoding='utf-8')
         self.assertFalse(self.es.evaluar_sync('Real', self.AHORA)['ok'])

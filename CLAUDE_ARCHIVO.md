@@ -283,6 +283,7 @@
 
 ## Tareas Completadas - Diciembre 2026
 
+- [x] **21/12/2026**: **El monitor intraday no inicia sin Slot 6 de hoy aprobado.** Sin análisis usaba 3% fijo de ganancia mínima y no aplicaba el límite dinámico (menos prudente). `motivo_sin_slot6()` en `estado_sync_ibkr.py`; `monitor_precios_intraday.py` v1.5.0 no arranca y muestra la causa (también al cambiar de día si quedó abierto); `watchdog_monitor.ps1` lo comprueba antes de iniciarlo.
 - [x] **18/12/2026**: **Sin sync de IBKR no hay Slot 6 ni envío de órdenes.** El token Flex Real venció el 17/12 y el Slot 6 de IBKR-UK Real del 17 y 18/12 se generó y aprobó con posiciones del 16/12: `verificar_calidad_sync_ibkr` toleraba 2 días y solo avisaba. Nuevo `estado_sync_ibkr.py` (regla única, causa y solución); `sync_ibkr_flex.py` v1.11.0 registra cada intento en `data/estado_sync_ibkr_{real,paper}.json`, escribe el error antes del diálogo modal (que colgaba la tarea 10 min) y oculta el token; `Trading_Claude.py` v2.14.0 reintenta 1 vez y sale con código 9; `ejecutar_slot6_todas_plataformas.py`, `run_slot6_cmd.py` y `verificar_slot6.py` muestran la causa y siguen con las demás plataformas; `enviar_ordenes_ibkr.py` v1.6.0 y `mcp_trading_server.py` v1.1.0 bloquean el Slot 6. 7 tests nuevos (`TestEstadoSyncIBKR`).
 
 ---

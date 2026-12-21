@@ -1,5 +1,6 @@
 # Watchdog para monitor_precios_intraday.py
-# - Dentro de horario (9:25-4:10 NY): inicia el monitor si no está corriendo.
+# - Dentro de horario (9:25-4:10 NY): inicia el monitor si no está corriendo
+#   y hay análisis Slot 6 de hoy aprobado (21/12/2026).
 # - Después del cierre (>4:10 PM NY): detiene el monitor si está corriendo.
 # Programar en Task Scheduler cada 10 minutos (lun-vie).
 
@@ -46,10 +47,25 @@ if ($esDiaSemana -and $enHorario -and $antesDelCierre) {
         $pidActivo = ($procesos | Select-Object -First 1).ProcessId
         Write-Log "Monitor ya corriendo (PID $pidActivo). OK."
     } else {
-        Write-Log "Monitor NO encontrado. Iniciando..."
+        # Sin Slot 6 de hoy aprobado NO se inicia (codigo 10). Desde las 10:00 NY abre UNA
+        # ventana al dia para que se vea la causa: el monitor la muestra y no opera.
+        Push-Location $BASE_DIR
+        & $PYTHON $SCRIPT --verificar-slot6 | Out-Null
+        $codigo = $LASTEXITCODE
+        Pop-Location
+        if ($codigo -ne 0) {
+            Write-Log "Monitor NO iniciado: sin Slot 6 de hoy aprobado (codigo $codigo)."
+            $avisoFile = "$BASE_DIR\data\watchdog_aviso_slot6.txt"
+            $avisado = (Test-Path $avisoFile) -and ((Get-Content $avisoFile -TotalCount 1) -eq $nyFecha)
+            if ($nyHour -lt 10 -or $avisado) { exit 0 }
+            $nyFecha | Out-File -FilePath $avisoFile -Encoding ASCII
+        } else {
+            Write-Log "Monitor NO encontrado. Iniciando..."
+        }
         $cmdArgs = "/k title Monitor Intraday && cd /d $BASE_DIR && set PYTHONUNBUFFERED=1 && $PYTHON -u $SCRIPT"
         Start-Process "cmd.exe" -ArgumentList $cmdArgs -WindowStyle Normal
-        Write-Log "Monitor iniciado."
+        if ($codigo -eq 0) { Write-Log "Monitor iniciado." }
+        else { Write-Log "Ventana de aviso abierta con la causa." }
     }
 } elseif ($esDiaSemana -and $enHorario -and -not $antesDelCierre) {
     # Mercado cerrado (despues de 4:10 PM NY): detener si está corriendo

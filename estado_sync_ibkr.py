@@ -1,7 +1,7 @@
 """
 estado_sync_ibkr.py - Regla única: ¿está IBKR-UK sincronizado para operar hoy?
 
-Version: 1.0.0 (18/12/2026)
+Version: 1.1.0 (21/12/2026) - motivo_sin_slot6 para el monitor intraday
 
 Caso real: el token Flex venció el 17/12/2026 y el Slot 6 del 17 y 18/12 se generó
 y aprobó para IBKR-UK Real con posiciones del 16/12, sin que nada lo frenara.
@@ -12,7 +12,7 @@ Regla (sync_vigente):
 
 Lo usan: sync_ibkr_flex.py (registra resultado y causa), Trading_Claude.py,
 ejecutar_slot6_todas_plataformas.py, run_slot6_cmd.py, verificar_slot6.py,
-enviar_ordenes_ibkr.py y mcp_trading_server.py.
+enviar_ordenes_ibkr.py, mcp_trading_server.py y monitor_precios_intraday.py.
 
 Seguro de importar (sin efectos).
 """
@@ -215,6 +215,22 @@ def problema_slot6(modo, ahora=None):
         return ("El análisis del Slot 6 de hoy no se hizo con un sync vigente de IBKR.\n"
                 f"Sync usado: {usado.get('fecha') or 'no registrado'}\n"
                 "Solución: regenerar el análisis del Slot 6 (antes de las 11:00 NY)")
+    return None
+
+
+def motivo_sin_slot6(modo, ahora=None):
+    """Motivo por el que NO hay un Slot 6 de hoy aprobado en IBKR-UK {modo}, o None.
+    Lo usa el monitor intraday: sin análisis de hoy no debe iniciar."""
+    ahora = ahora or _ahora_ny()
+    r = evaluar_sync(modo, ahora)
+    entrada = _entrada_de_hoy(r["modo"], ahora.strftime("%Y-%m-%d"))
+    if entrada is None or not entrada.get("decisiones_tickers"):
+        if not r["ok"]:
+            return (f"No hay análisis del Slot 6 de hoy: IBKR no está sincronizado "
+                    f"({r['causa']}). Solución: {r['solucion']}")
+        return "No hay análisis del Slot 6 de hoy (no se ejecutó o falló)."
+    if (entrada.get("revision_claude") or {}).get("aprobado") is not True:
+        return "El Slot 6 de hoy todavía no tiene la aprobación de Claude."
     return None
 
 
