@@ -10,8 +10,8 @@ Uso:
     python comparar_slots_rentabilidad.py              # Últimos 2 meses (default)
     python comparar_slots_rentabilidad.py --meses 3    # Últimos 3 meses
 
-Versión: 1.0.0
-Fecha: 01/03/2026
+Versión: 2.0.0
+Fecha: 21/12/2026 (simula con el cierre real anterior)
 """
 
 import argparse
@@ -19,6 +19,9 @@ import json
 import pandas as pd
 from datetime import datetime, timedelta
 from pathlib import Path
+
+# Simulación única de los Slots 3, 4 y 5: órdenes sobre el cierre real anterior
+from calcular_slot_5 import simular_operaciones
 
 # Rutas
 PARAMETROS_JSON = Path("data/parametros_activos.json")
@@ -52,121 +55,10 @@ def cargar_precios(meses=2):
     fecha_inicio = fecha_fin - timedelta(days=meses * 30)
 
     df = df[df['Date'] >= fecha_inicio].copy()
+    df = df.dropna(subset=['Close'])
     df = df.sort_values(['Ticker', 'Date'])
 
     return df, fecha_inicio, fecha_fin
-
-
-def simular_operaciones(df_ticker, params, limite_acciones=10):
-    """
-    Simula operaciones para un ticker con parámetros dados.
-
-    Returns:
-        dict con rentabilidad, operaciones, etc.
-    """
-    if df_ticker.empty or params is None:
-        return {'rentabilidad': 0, 'compras': 0, 'ventas': 0, 'error': 'Sin datos'}
-
-    compra_pct = params.get('compra_pct', -1.0)
-    venta_pct = params.get('venta_pct', 2.0)
-    ganancia_min_pct = params.get('ganancia_min_pct', 3.0)
-    compra_mult = params.get('compra_multiple')
-    venta_mult = params.get('venta_multiple')
-    prom_min = params.get('promedio_minimos', -5.0)
-    prom_max = params.get('promedio_maximos', 5.0)
-
-    # Si prom_min/prom_max están en escala x100, convertir
-    if abs(prom_min) > 50:
-        prom_min = prom_min / 100
-    if abs(prom_max) > 50:
-        prom_max = prom_max / 100
-
-    cartera = []  # Lista de precios de compra (FIFO)
-    total_compras = 0
-    total_ventas = 0
-    acciones_compradas = 0
-    acciones_vendidas = 0
-
-    df_ticker = df_ticker.reset_index(drop=True)
-
-    for i, row in df_ticker.iterrows():
-        fecha = row['Date']
-        cierre = row['Close']
-
-        # Calcular % acumulado (variación desde el primer día)
-        if i == 0:
-            primer_cierre = cierre
-            acum_pct = 0
-        else:
-            acum_pct = ((cierre - primer_cierre) / primer_cierre) * 100
-
-        # Precio de compra y venta
-        precio_compra = cierre * (1 + compra_pct / 100)
-        precio_venta = cierre * (1 + venta_pct / 100)
-
-        # Lógica de COMPRA
-        if len(cartera) < limite_acciones:
-            # Verificar si el precio bajó lo suficiente
-            comprar = False
-            cant_compra = 1
-
-            if acum_pct <= compra_pct:
-                comprar = True
-                # Compra múltiple si aplica
-                if compra_mult and acum_pct <= prom_min:
-                    cant_compra = min(compra_mult, limite_acciones - len(cartera))
-
-            if comprar:
-                for _ in range(cant_compra):
-                    if len(cartera) < limite_acciones:
-                        cartera.append(precio_compra)
-                        total_compras += precio_compra
-                        acciones_compradas += 1
-
-        # Lógica de VENTA (FIFO)
-        if cartera:
-            vender = False
-            cant_venta = 1
-
-            # Verificar ganancia mínima con el precio más antiguo (FIFO)
-            precio_compra_fifo = cartera[0]
-            ganancia_actual = ((precio_venta - precio_compra_fifo) / precio_compra_fifo) * 100
-
-            if ganancia_actual >= ganancia_min_pct and acum_pct >= venta_pct:
-                vender = True
-                # Venta múltiple si aplica
-                if venta_mult and acum_pct >= prom_max:
-                    cant_venta = min(venta_mult, len(cartera))
-
-            if vender:
-                for _ in range(cant_venta):
-                    if cartera:
-                        cartera.pop(0)  # FIFO
-                        total_ventas += precio_venta
-                        acciones_vendidas += 1
-
-    # Calcular valor de cartera al final
-    if cartera and not df_ticker.empty:
-        ultimo_cierre = df_ticker.iloc[-1]['Close']
-        valor_cartera = len(cartera) * ultimo_cierre
-    else:
-        valor_cartera = 0
-
-    # Rentabilidad
-    if total_compras > 0:
-        rentabilidad = ((total_ventas + valor_cartera - total_compras) / total_compras) * 100
-    else:
-        rentabilidad = 0
-
-    return {
-        'rentabilidad': round(rentabilidad, 2),
-        'compras': acciones_compradas,
-        'ventas': acciones_vendidas,
-        'cartera_final': len(cartera),
-        'total_compras': round(total_compras, 2),
-        'total_ventas': round(total_ventas, 2),
-        'valor_cartera': round(valor_cartera, 2)
-    }
 
 
 def comparar_slots(meses=2):

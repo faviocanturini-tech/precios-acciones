@@ -283,7 +283,8 @@
 
 ## Tareas Completadas - Diciembre 2026
 
-- [x] **21/12/2026**: **Slot 5 simula con el cierre real anterior** (`calcular_slot_5.py` v2.0.0). Antes compraba/vendía según el % desde el primer día de la ventana y daba todo por ejecutado. Ahora la orden sale del cierre de ayer y se ejecuta solo si High/Low llega al precio; vende primero la de menor precio, respeta ganancia mínima y `limite_valor`. GUI y onboarding importan esta simulación (eran 3 copias). Pendiente: Slots 3/4 y `comparar_slots_rentabilidad.py` siguen con la simulación anterior.
+- [x] **21/12/2026**: **Slot 5 simula con el cierre real anterior** (`calcular_slot_5.py` v2.0.0). Antes compraba/vendía según el % desde el primer día de la ventana y daba todo por ejecutado. Ahora la orden sale del cierre de ayer y se ejecuta solo si High/Low llega al precio; vende primero la de menor precio, respeta ganancia mínima y `limite_valor`. GUI y onboarding importan esta simulación (eran 3 copias).
+- [x] **21/12/2026**: **Slots 3/4 usan la misma simulación que el Slot 5** (`calcular_slots_3_4.py` y `comparar_slots_rentabilidad.py` v2.0.0, GUI v2.14.0; el onboarding la hereda). Si los factores empatan, queda el más cercano a 1.0 (antes el Slot 4 se quedaba con 0.5). Los Slots 1/2 no se tocaron: su análisis de 12 meses ya parte del cierre anterior.
 - [x] **21/12/2026**: **Fix desempate del Slot 5.** Sin ventas simuladas todos los ajustes de venta empatan y se guardaba -30% (el primero probado): 20 de 29 tickers del Slot 5 dec14 y los 11 saltos de extremo a extremo nov30→dec14. Ahora gana el ajuste más cercano a 0% (`calcular_slot_5.py` v1.1.0 y `Analisis_de_Acciones.py` v2.12.1). Pendiente aparte: el simulador da por ejecutadas todas las órdenes sin comprobar High/Low (al día siguiente se alcanza el precio en ~26% de las ventas y ~38% de las compras), lo que empuja hacia +30%.
 - [x] **21/12/2026**: **El monitor intraday no inicia sin Slot 6 de hoy aprobado.** Sin análisis usaba 3% fijo de ganancia mínima y no aplicaba el límite dinámico (menos prudente). `motivo_sin_slot6()` en `estado_sync_ibkr.py`; `monitor_precios_intraday.py` v1.5.0 no arranca y muestra la causa (también al cambiar de día si quedó abierto); `watchdog_monitor.ps1` lo comprueba antes de iniciarlo.
 - [x] **18/12/2026**: **Sin sync de IBKR no hay Slot 6 ni envío de órdenes.** El token Flex Real venció el 17/12 y el Slot 6 de IBKR-UK Real del 17 y 18/12 se generó y aprobó con posiciones del 16/12: `verificar_calidad_sync_ibkr` toleraba 2 días y solo avisaba. Nuevo `estado_sync_ibkr.py` (regla única, causa y solución); `sync_ibkr_flex.py` v1.11.0 registra cada intento en `data/estado_sync_ibkr_{real,paper}.json`, escribe el error antes del diálogo modal (que colgaba la tarea 10 min) y oculta el token; `Trading_Claude.py` v2.14.0 reintenta 1 vez y sale con código 9; `ejecutar_slot6_todas_plataformas.py`, `run_slot6_cmd.py` y `verificar_slot6.py` muestran la causa y siguen con las demás plataformas; `enviar_ordenes_ibkr.py` v1.6.0 y `mcp_trading_server.py` v1.1.0 bloquean el Slot 6. 7 tests nuevos (`TestEstadoSyncIBKR`).
@@ -339,7 +340,9 @@ python comparar_slots_rentabilidad.py --meses 2
 
 ### Paso 2: Optimizar Factor por Ticker
 
-Para cada ticker y su mejor slot (del paso 1), probar diferentes factores de ajuste y encontrar el que maximiza la rentabilidad.
+Para cada ticker y su mejor slot (del paso 1), probar diferentes factores de ajuste y encontrar el que maximiza la rentabilidad. Si empatan, queda el más cercano a 1.0.
+
+**Simulación** (pasos 1 y 2): la misma del Slot 5, con órdenes sobre el cierre real anterior que se ejecutan solo si el High/Low del día llega al precio.
 
 **Límites de factores:**
 

@@ -4,9 +4,13 @@
 =============================================================================
 SCRIPT: Análisis de Inversiones con Optimización Multi-Período
 =============================================================================
-VERSIÓN: 2.13.0
+VERSIÓN: 2.14.0
 FECHA DE CREACIÓN: 13/12/2025 10:45:00
 ÚLTIMA MODIFICACIÓN: 21/12/2026
+
+MEJORAS EN VERSIÓN (v2.14.0):
+- "Calcular Slot 3/4" usa la misma simulación que el Slot 5 (cierre real anterior +
+  High/Low) y, si los factores empatan, queda el más cercano a 1.0.
 
 MEJORAS EN VERSIÓN (v2.13.0):
 - "Calcular Slot 5" simula con el cierre real del día anterior y ejecuta solo si el
@@ -1708,104 +1712,12 @@ def administrar_parametros_activos():
         """Calcula Slot 3 (largo) y Slot 4 (corto) optimizando factor por ticker"""
         from datetime import timedelta
 
-        # Constantes
-        FACTOR_MIN_CORTO = 0.5
-        FACTOR_MAX_CORTO = 1.0
-        FACTOR_MIN_LARGO = 1.0
-        FACTOR_MAX_LARGO = 1.5
-        PASO_FACTOR = 0.1
+        # Misma simulación y optimización que el script y el onboarding
+        from calcular_slots_3_4 import (
+            FACTOR_MIN_CORTO, FACTOR_MAX_CORTO, FACTOR_MIN_LARGO, FACTOR_MAX_LARGO, PASO_FACTOR,
+            encontrar_mejor_factor, simular_operaciones
+        )
         MESES_ANALISIS = 2
-
-        def aplicar_factor(params_base, factor):
-            params = params_base.copy()
-            params['compra_pct'] = round(params.get('compra_pct', -1.0) * factor, 1)
-            params['venta_pct'] = round(params.get('venta_pct', 2.0) * factor, 1)
-            gan_base = params.get('ganancia_min_pct', 2.5)
-            if factor > 1.0:
-                ajuste = (factor - 1.0) * 1.5
-                params['ganancia_min_pct'] = round(min(gan_base + ajuste, 3.5), 1)
-            else:
-                ajuste = (1.0 - factor) * 1.5
-                params['ganancia_min_pct'] = round(max(gan_base - ajuste, 1.5), 1)
-            return params
-
-        def simular_operaciones(df_ticker, params, limite_acciones=10):
-            if df_ticker.empty or params is None:
-                return {'rentabilidad': 0, 'operaciones': 0}
-            compra_pct = params.get('compra_pct', -1.0)
-            venta_pct = params.get('venta_pct', 2.0)
-            ganancia_min_pct = params.get('ganancia_min_pct', 3.0)
-            compra_mult = params.get('compra_multiple')
-            venta_mult = params.get('venta_multiple')
-            prom_min = params.get('promedio_minimos', -5.0)
-            prom_max = params.get('promedio_maximos', 5.0)
-            if abs(prom_min) > 50:
-                prom_min = prom_min / 100
-            if abs(prom_max) > 50:
-                prom_max = prom_max / 100
-            cartera = []
-            total_compras = 0
-            total_ventas = 0
-            num_operaciones = 0
-            df_ticker = df_ticker.reset_index(drop=True)
-            for i, row in df_ticker.iterrows():
-                cierre = row['Close']
-                if i == 0:
-                    primer_cierre = cierre
-                    acum_pct = 0
-                else:
-                    acum_pct = ((cierre - primer_cierre) / primer_cierre) * 100
-                precio_compra = cierre * (1 + compra_pct / 100)
-                precio_venta = cierre * (1 + venta_pct / 100)
-                if len(cartera) < limite_acciones:
-                    comprar = False
-                    cant_compra = 1
-                    if acum_pct <= compra_pct:
-                        comprar = True
-                        if compra_mult and acum_pct <= prom_min:
-                            cant_compra = min(compra_mult, limite_acciones - len(cartera))
-                    if comprar:
-                        for _ in range(cant_compra):
-                            if len(cartera) < limite_acciones:
-                                cartera.append(precio_compra)
-                                total_compras += precio_compra
-                                num_operaciones += 1
-                if cartera:
-                    precio_compra_fifo = cartera[0]
-                    ganancia_actual = ((precio_venta - precio_compra_fifo) / precio_compra_fifo) * 100
-                    if ganancia_actual >= ganancia_min_pct and acum_pct >= venta_pct:
-                        cant_venta = 1
-                        if venta_mult and acum_pct >= prom_max:
-                            cant_venta = min(venta_mult, len(cartera))
-                        for _ in range(cant_venta):
-                            if cartera:
-                                cartera.pop(0)
-                                total_ventas += precio_venta
-                                num_operaciones += 1
-            if cartera and not df_ticker.empty:
-                valor_cartera = len(cartera) * df_ticker.iloc[-1]['Close']
-            else:
-                valor_cartera = 0
-            if total_compras > 0:
-                rentabilidad = ((total_ventas + valor_cartera - total_compras) / total_compras) * 100
-            else:
-                rentabilidad = 0
-            return {'rentabilidad': round(rentabilidad, 2), 'operaciones': num_operaciones}
-
-        def encontrar_mejor_factor(df_ticker, params_base, factor_min, factor_max, paso):
-            mejor_factor = 1.0
-            mejor_rent = -999
-            mejor_params = params_base.copy()
-            factor = factor_min
-            while factor <= factor_max + 0.001:
-                params_test = aplicar_factor(params_base, factor)
-                sim = simular_operaciones(df_ticker, params_test)
-                if sim['rentabilidad'] > mejor_rent:
-                    mejor_rent = sim['rentabilidad']
-                    mejor_factor = factor
-                    mejor_params = params_test.copy()
-                factor = round(factor + paso, 1)
-            return mejor_factor, mejor_rent, mejor_params
 
         # Ventana de progreso
         ventana_calc = tk.Toplevel(ventana_params)
@@ -1855,6 +1767,7 @@ def administrar_parametros_activos():
             fecha_fin = df['Date'].max()
             fecha_inicio = fecha_fin - timedelta(days=MESES_ANALISIS * 30)
             df = df[df['Date'] >= fecha_inicio].copy()
+            df = df.dropna(subset=['Close'])
             df = df.sort_values(['Ticker', 'Date'])
 
             tickers = sorted(set(slots['1'].keys()) | set(slots['2'].keys()))

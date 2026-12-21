@@ -647,7 +647,8 @@ python test_integridad_datos.py
 | `TestConsistenciaFechas` | Formato de fechas YYYY-MM-DD |
 | `TestEstadoSyncIBKR` | Sin sync vigente de IBKR no hay Slot 6 ni envío, y se indica la causa |
 | `TestDesempateSlot5` | Slot 5: si los ajustes empatan, queda 0% (no -30%) |
-| `TestSimulacionSlot5` | Slot 5: simula con el cierre real anterior y High/Low; sin copias en GUI ni onboarding |
+| `TestSimulacionSlot5` | Slot 5: simula con el cierre real anterior y High/Low; una sola simulación, sin copias |
+| `TestSlots34` | Slots 3/4: misma simulación que el Slot 5; si los factores empatan, queda el más cercano a 1.0 |
 
 **Ejecutar ambos tests antes de commit:**
 ```bash
@@ -765,11 +766,11 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | `descargar_precios_cloud.py` | GitHub Actions (headless) |
 | `comparar_slots_rentabilidad.py` | Paso 1: Compara S1 vs S2 por ticker |
 | `calcular_slots_3_4.py` | Paso 2: Calcula S3/S4 con factor óptimo |
-| `calcular_slot_5.py` | Calcula S5: mejor de 1-4 con ajuste ±30%. Única simulación del Slot 5 (la importan GUI y onboarding): órdenes sobre el cierre real anterior, ejecutadas solo si High/Low llega al precio |
+| `calcular_slot_5.py` | Calcula S5: mejor de 1-4 con ajuste ±30%. Contiene la única simulación de los Slots 3, 4 y 5 (la importan GUI, onboarding, `calcular_slots_3_4.py` y `comparar_slots_rentabilidad.py`): órdenes sobre el cierre real anterior, ejecutadas solo si High/Low llega al precio |
 | `recalcular_analisis_todos.py` | Recalcula análisis 12m de TODOS los tickers (paso 3+4 en lote, paralelo). Botón "Recalcular Analisis 12m" en Parámetros Activos |
 | `onboarding_nuevo_ticker.py` | Proceso completo de onboarding para nuevos tickers |
 | `test_reglas_negocio.py` | Tests de reglas de negocio (33 tests) |
-| `test_integridad_datos.py` | Tests de integridad de datos (39 tests) |
+| `test_integridad_datos.py` | Tests de integridad de datos (42 tests) |
 | `monitor_precios_intraday.py` | Monitoreo intraday para compras/ventas escalonadas |
 
 ---
@@ -790,19 +791,19 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 |--------|---------|
 | Recomendar_Compra_Venta.py | 3.16.4 (16/11/2026) |
 | git_utils.py | 1.4.0 (17/11/2026) |
-| Analisis_de_Acciones.py | 2.13.0 (21/12/2026) |
+| Analisis_de_Acciones.py | 2.14.0 (21/12/2026) |
 | onboarding_nuevo_ticker.py | 1.4.0 (21/12/2026) |
 | automatizar_trading.py | 1.2.0 (05/10/2026) |
 | Trading_Claude.py | 2.14.0 (18/12/2026) |
 | enviar_ordenes_ibkr.py | 1.6.0 (18/12/2026) |
 | sync_ibkr_automatico.py | 1.5.0 (05/10/2026) |
 | descargar_precios_cloud.py | 1.4.3 (26/10/2026) |
-| comparar_slots_rentabilidad.py | 1.0.0 (01/03/2026) |
-| calcular_slots_3_4.py | 1.1.0 (01/03/2026) |
+| comparar_slots_rentabilidad.py | 2.0.0 (21/12/2026) |
+| calcular_slots_3_4.py | 2.0.0 (21/12/2026) |
 | calcular_slot_5.py | 2.0.0 (21/12/2026) |
 | recalcular_analisis_todos.py | 1.2.0 (04/12/2026) |
 | test_reglas_negocio.py | 1.1.0 (05/10/2026) |
-| test_integridad_datos.py | 1.4.0 (21/12/2026) |
+| test_integridad_datos.py | 1.5.0 (21/12/2026) |
 | monitor_precios_intraday.py | 1.5.0 (21/12/2026) |
 | revisar_y_aprobar_slot6.py | 1.5.0 (17/11/2026) |
 | alertas_sistema.py | 1.0.0 (16/11/2026) |

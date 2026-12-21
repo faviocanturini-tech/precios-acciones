@@ -11,8 +11,8 @@ Uso:
     python calcular_slots_3_4.py              # Calcula y muestra tabla
     python calcular_slots_3_4.py --guardar    # Guarda en parametros_activos.json
 
-Versión: 1.1.0
-Fecha: 01/03/2026
+Versión: 2.0.0
+Fecha: 21/12/2026 (simula con el cierre real anterior; desempate hacia factor 1.0)
 """
 
 import argparse
@@ -20,6 +20,9 @@ import json
 import pandas as pd
 from datetime import datetime, timedelta
 from pathlib import Path
+
+# Simulación única de los Slots 3, 4 y 5: órdenes sobre el cierre real anterior
+from calcular_slot_5 import simular_operaciones
 
 # Rutas
 PARAMETROS_JSON = Path("data/parametros_activos.json")
@@ -75,6 +78,7 @@ def cargar_precios(meses=2):
     fecha_inicio = fecha_fin - timedelta(days=meses * 30)
 
     df = df[df['Date'] >= fecha_inicio].copy()
+    df = df.dropna(subset=['Close'])
     df = df.sort_values(['Ticker', 'Date'])
 
     return df
@@ -100,101 +104,16 @@ def aplicar_factor(params_base, factor):
     return params
 
 
-def simular_operaciones(df_ticker, params, limite_acciones=10):
-    """Simula operaciones para un ticker con parámetros dados."""
-    if df_ticker.empty or params is None:
-        return {'rentabilidad': 0, 'operaciones': 0}
-
-    compra_pct = params.get('compra_pct', -1.0)
-    venta_pct = params.get('venta_pct', 2.0)
-    ganancia_min_pct = params.get('ganancia_min_pct', 3.0)
-    compra_mult = params.get('compra_multiple')
-    venta_mult = params.get('venta_multiple')
-    prom_min = params.get('promedio_minimos', -5.0)
-    prom_max = params.get('promedio_maximos', 5.0)
-
-    if abs(prom_min) > 50:
-        prom_min = prom_min / 100
-    if abs(prom_max) > 50:
-        prom_max = prom_max / 100
-
-    cartera = []
-    total_compras = 0
-    total_ventas = 0
-    num_operaciones = 0
-
-    df_ticker = df_ticker.reset_index(drop=True)
-
-    for i, row in df_ticker.iterrows():
-        cierre = row['Close']
-
-        if i == 0:
-            primer_cierre = cierre
-            acum_pct = 0
-        else:
-            acum_pct = ((cierre - primer_cierre) / primer_cierre) * 100
-
-        precio_compra = cierre * (1 + compra_pct / 100)
-        precio_venta = cierre * (1 + venta_pct / 100)
-
-        # COMPRA
-        if len(cartera) < limite_acciones:
-            comprar = False
-            cant_compra = 1
-
-            if acum_pct <= compra_pct:
-                comprar = True
-                if compra_mult and acum_pct <= prom_min:
-                    cant_compra = min(compra_mult, limite_acciones - len(cartera))
-
-            if comprar:
-                for _ in range(cant_compra):
-                    if len(cartera) < limite_acciones:
-                        cartera.append(precio_compra)
-                        total_compras += precio_compra
-                        num_operaciones += 1
-
-        # VENTA (FIFO)
-        if cartera:
-            precio_compra_fifo = cartera[0]
-            ganancia_actual = ((precio_venta - precio_compra_fifo) / precio_compra_fifo) * 100
-
-            if ganancia_actual >= ganancia_min_pct and acum_pct >= venta_pct:
-                cant_venta = 1
-                if venta_mult and acum_pct >= prom_max:
-                    cant_venta = min(venta_mult, len(cartera))
-
-                for _ in range(cant_venta):
-                    if cartera:
-                        cartera.pop(0)
-                        total_ventas += precio_venta
-                        num_operaciones += 1
-
-    # Valor cartera final
-    if cartera and not df_ticker.empty:
-        valor_cartera = len(cartera) * df_ticker.iloc[-1]['Close']
-    else:
-        valor_cartera = 0
-
-    if total_compras > 0:
-        rentabilidad = ((total_ventas + valor_cartera - total_compras) / total_compras) * 100
-    else:
-        rentabilidad = 0
-
-    return {
-        'rentabilidad': round(rentabilidad, 2),
-        'operaciones': num_operaciones
-    }
-
-
 def encontrar_mejor_factor(df_ticker, params_base, factor_min, factor_max, paso):
     """Prueba diferentes factores y encuentra el que maximiza rentabilidad"""
     mejor_factor = 1.0
     mejor_rent = -999
     mejor_params = params_base.copy()
 
-    factor = factor_min
-    while factor <= factor_max + 0.001:  # +0.001 para incluir el límite
+    # Del factor más cercano a 1.0 al más lejano: si empatan, queda el más cercano a la base
+    n_pasos = round((factor_max - factor_min) / paso)
+    factores = [round(factor_min + i * paso, 1) for i in range(n_pasos + 1)]
+    for factor in sorted(factores, key=lambda f: abs(f - 1.0)):
         params_test = aplicar_factor(params_base, factor)
         sim = simular_operaciones(df_ticker, params_test)
 
@@ -202,8 +121,6 @@ def encontrar_mejor_factor(df_ticker, params_base, factor_min, factor_max, paso)
             mejor_rent = sim['rentabilidad']
             mejor_factor = factor
             mejor_params = params_test.copy()
-
-        factor = round(factor + paso, 1)
 
     return mejor_factor, mejor_rent, mejor_params
 
@@ -320,12 +237,13 @@ def calcular_slots_3_4(guardar=False):
 
     # Guardar si se solicita
     if guardar:
+        mes_actual = datetime.now().strftime('%B').lower()[:3]
         data_completa['slots']['3'] = {
-            'nombre': '3.-CLAUDE-largo-marzo',
+            'nombre': f'3.-CLAUDE-largo-{mes_actual}',
             'parametros_activos': params_slot3
         }
         data_completa['slots']['4'] = {
-            'nombre': '4.-CLAUDE-corto-marzo',
+            'nombre': f'4.-CLAUDE-corto-{mes_actual}',
             'parametros_activos': params_slot4
         }
 

@@ -506,12 +506,40 @@ class TestSimulacionSlot5(unittest.TestCase):
         r = self._sim([(100, 100, 100)] + [(100, 100, 97)] * 5, limite_valor=2)
         self.assertEqual(r['compras'], 2)
 
-    def test_gui_y_onboarding_usan_la_misma_simulacion(self):
-        """No deben volver a tener copias propias de la simulación del Slot 5."""
-        for archivo in ('Analisis_de_Acciones.py', 'onboarding_nuevo_ticker.py'):
+    def test_una_sola_simulacion(self):
+        """GUI, onboarding y Slots 3/4 no deben volver a tener copias de la simulación."""
+        for archivo in ('Analisis_de_Acciones.py', 'onboarding_nuevo_ticker.py',
+                        'calcular_slots_3_4.py', 'comparar_slots_rentabilidad.py'):
             codigo = (Path(__file__).parent / archivo).read_text(encoding='utf-8')
             self.assertNotIn('def simular_ops(', codigo)
-            self.assertIn('encontrar_mejor_slot(', codigo)
+            self.assertNotIn('def simular_operaciones(', codigo)
+
+
+class TestSlots34(unittest.TestCase):
+    """(21/12/2026) Slots 3/4 usan la simulación del Slot 5 y desempatan hacia factor 1.0."""
+
+    BASE = TestSimulacionSlot5.BASE
+
+    def _factor(self, filas, minimo, maximo):
+        import calcular_slots_3_4 as s34
+        return s34.encontrar_mejor_factor(_precios(filas), self.BASE, minimo, maximo, 0.1)
+
+    def test_misma_simulacion_que_slot_5(self):
+        import calcular_slot_5, calcular_slots_3_4, comparar_slots_rentabilidad
+        self.assertIs(calcular_slots_3_4.simular_operaciones, calcular_slot_5.simular_operaciones)
+        self.assertIs(comparar_slots_rentabilidad.simular_operaciones,
+                      calcular_slot_5.simular_operaciones)
+
+    def test_empate_conserva_la_base(self):
+        quieto = [(100, 100, 100)] * 4
+        self.assertEqual(self._factor(quieto, 0.5, 1.0)[0], 1.0)
+        self.assertEqual(self._factor(quieto, 1.0, 1.5)[0], 1.0)
+
+    def test_elige_el_factor_mas_rentable(self):
+        # Mínimo 97: la orden más lejana que se ejecuta es -3% (factor 1.5), la compra más barata
+        self.assertEqual(self._factor([(100, 100, 100), (100, 100, 97)], 1.0, 1.5)[0], 1.5)
+        # Mínimo 98.6: solo se ejecutan -1.4% (0.7) o más cerca; la más barata es 0.7
+        self.assertEqual(self._factor([(100, 100, 100), (100, 100, 98.6)], 0.5, 1.0)[0], 0.7)
 
 
 def run_tests():
@@ -535,6 +563,7 @@ def run_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestEstadoSyncIBKR))
     suite.addTests(loader.loadTestsFromTestCase(TestDesempateSlot5))
     suite.addTests(loader.loadTestsFromTestCase(TestSimulacionSlot5))
+    suite.addTests(loader.loadTestsFromTestCase(TestSlots34))
 
     # Ejecutar tests
     runner = unittest.TextTestRunner(verbosity=2)
