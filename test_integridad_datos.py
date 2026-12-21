@@ -424,6 +424,30 @@ class TestEstadoSyncIBKR(unittest.TestCase):
         self.assertFalse(self.es.evaluar_sync('Real', self.AHORA)['ok'])
 
 
+class TestDesempateSlot5(unittest.TestCase):
+    """(21/12/2026) Sin ventas simuladas todos los ajustes de venta empatan: debe quedar 0%,
+    no -30%. Afectaba a 20 de 29 tickers del Slot 5 dec14."""
+
+    PARAMS = {'compra_pct': -2.0, 'venta_pct': 2.0, 'ganancia_min_pct': 3.0,
+              'promedio_minimos': -50.0, 'promedio_maximos': 50.0}
+
+    def _optimizar(self, cierres):
+        import pandas as pd
+        import calcular_slot_5 as s5
+        return s5.optimizar_ajuste(pd.DataFrame({'Close': cierres}), self.PARAMS)
+
+    def test_sin_ventas_conserva_venta_base(self):
+        _, ajuste_v, _, params = self._optimizar([100, 97, 95, 93, 92])
+        self.assertEqual(ajuste_v, 0)
+        self.assertEqual(params['venta_pct'], 2.0)
+
+    def test_sin_operaciones_no_ajusta(self):
+        self.assertEqual(self._optimizar([100, 100, 100])[:2], (0, 0))
+
+    def test_con_ventas_sigue_optimizando(self):
+        self.assertNotEqual(self._optimizar([100, 95, 94, 104, 106])[1], 0)
+
+
 def run_tests():
     """Ejecuta todos los tests de integridad."""
     print("=" * 70)
@@ -443,6 +467,7 @@ def run_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestValidacionArchivosJSON))
     suite.addTests(loader.loadTestsFromTestCase(TestConsistenciaFechas))
     suite.addTests(loader.loadTestsFromTestCase(TestEstadoSyncIBKR))
+    suite.addTests(loader.loadTestsFromTestCase(TestDesempateSlot5))
 
     # Ejecutar tests
     runner = unittest.TextTestRunner(verbosity=2)

@@ -12,8 +12,8 @@ Uso:
     python calcular_slot_5.py              # Calcula y muestra tabla
     python calcular_slot_5.py --guardar    # Guarda en parametros_activos.json
 
-Versión: 1.0.0
-Fecha: 01/03/2026
+Versión: 1.1.0
+Fecha: 21/12/2026 (desempate: gana el ajuste más cercano a 0%)
 """
 
 import argparse
@@ -198,8 +198,11 @@ def optimizar_ajuste(df_ticker, params_base):
     mejor_params = params_base.copy()
 
     # Probar combinaciones de ajustes
-    for ajuste_c in range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE):
-        for ajuste_v in range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE):
+    # Del ajuste mas chico al mas grande: con igual rentabilidad se queda el mas cercano
+    # a 0%. Antes, sin ventas simuladas todo empataba y ganaba -30% (21/12/2026).
+    ajustes = sorted(range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE), key=abs)
+    for ajuste_c in ajustes:
+        for ajuste_v in ajustes:
             params_test = aplicar_ajuste(params_base, ajuste_c, ajuste_v)
             sim = simular_operaciones(df_ticker, params_test)
 

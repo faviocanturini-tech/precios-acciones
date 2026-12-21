@@ -646,6 +646,7 @@ python test_integridad_datos.py
 | `TestValidacionArchivosJSON` | Archivos JSON existen y tienen estructura válida |
 | `TestConsistenciaFechas` | Formato de fechas YYYY-MM-DD |
 | `TestEstadoSyncIBKR` | Sin sync vigente de IBKR no hay Slot 6 ni envío, y se indica la causa |
+| `TestDesempateSlot5` | Slot 5: si los ajustes empatan, queda 0% (no -30%) |
 
 **Ejecutar ambos tests antes de commit:**
 ```bash
@@ -767,7 +768,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | `recalcular_analisis_todos.py` | Recalcula análisis 12m de TODOS los tickers (paso 3+4 en lote, paralelo). Botón "Recalcular Analisis 12m" en Parámetros Activos |
 | `onboarding_nuevo_ticker.py` | Proceso completo de onboarding para nuevos tickers |
 | `test_reglas_negocio.py` | Tests de reglas de negocio (33 tests) |
-| `test_integridad_datos.py` | Tests de integridad de datos (26 tests) |
+| `test_integridad_datos.py` | Tests de integridad de datos (29 tests) |
 | `monitor_precios_intraday.py` | Monitoreo intraday para compras/ventas escalonadas |
 
 ---
@@ -788,7 +789,7 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 |--------|---------|
 | Recomendar_Compra_Venta.py | 3.16.4 (16/11/2026) |
 | git_utils.py | 1.4.0 (17/11/2026) |
-| Analisis_de_Acciones.py | 2.12.0 (04/12/2026) |
+| Analisis_de_Acciones.py | 2.12.1 (21/12/2026) |
 | onboarding_nuevo_ticker.py | 1.3.0 (05/12/2026) |
 | automatizar_trading.py | 1.2.0 (05/10/2026) |
 | Trading_Claude.py | 2.14.0 (18/12/2026) |
@@ -797,10 +798,10 @@ IBKR envía una notificación push al móvil la primera vez que Claude Desktop i
 | descargar_precios_cloud.py | 1.4.3 (26/10/2026) |
 | comparar_slots_rentabilidad.py | 1.0.0 (01/03/2026) |
 | calcular_slots_3_4.py | 1.1.0 (01/03/2026) |
-| calcular_slot_5.py | 1.0.0 (01/03/2026) |
+| calcular_slot_5.py | 1.1.0 (21/12/2026) |
 | recalcular_analisis_todos.py | 1.2.0 (04/12/2026) |
 | test_reglas_negocio.py | 1.1.0 (05/10/2026) |
-| test_integridad_datos.py | 1.2.0 (21/12/2026) |
+| test_integridad_datos.py | 1.3.0 (21/12/2026) |
 | monitor_precios_intraday.py | 1.5.0 (21/12/2026) |
 | revisar_y_aprobar_slot6.py | 1.5.0 (17/11/2026) |
 | alertas_sistema.py | 1.0.0 (16/11/2026) |

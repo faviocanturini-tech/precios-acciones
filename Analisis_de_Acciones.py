@@ -4,11 +4,15 @@
 =============================================================================
 SCRIPT: Análisis de Inversiones con Optimización Multi-Período
 =============================================================================
-VERSIÓN: 2.12.0
+VERSIÓN: 2.12.1
 FECHA DE CREACIÓN: 13/12/2025 10:45:00
-ÚLTIMA MODIFICACIÓN: 04/12/2026
+ÚLTIMA MODIFICACIÓN: 21/12/2026
 
-MEJORAS EN ESTA VERSIÓN (v2.12.0):
+MEJORAS EN VERSIÓN (v2.12.1):
+- FIX: "Calcular Slot 5" guardaba ajuste -30% cuando todos empataban (sin ventas
+  simuladas). Ahora, con igual rentabilidad, gana el ajuste más cercano a 0%.
+
+MEJORAS EN VERSIÓN (v2.12.0):
 - PROTECCIÓN: "Calcular Parámetros Ponderados" ya no borra en silencio los tickers
   del slot sin análisis 12m: pregunta si conservar sus parámetros (Sí/No/Cancelar).
   Así se perdió SMCI el 01/09/2026 (y luego S3/S4/S5 en cascada).
@@ -2061,8 +2065,11 @@ def administrar_parametros_activos():
             mejor_ajuste_v = 0
             mejor_rent = simular_ops(df_ticker, params_base)['rentabilidad']
             mejor_params = params_base.copy()
-            for ajuste_c in range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE):
-                for ajuste_v in range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE):
+            # Del ajuste mas chico al mas grande: con igual rentabilidad se queda el mas cercano
+            # a 0%. Antes, sin ventas simuladas todo empataba y ganaba -30% (21/12/2026).
+            ajustes = sorted(range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE), key=abs)
+            for ajuste_c in ajustes:
+                for ajuste_v in ajustes:
                     params_test = aplicar_ajuste(params_base, ajuste_c, ajuste_v)
                     sim = simular_ops(df_ticker, params_test)
                     if sim['rentabilidad'] > mejor_rent:
