@@ -432,9 +432,8 @@ class TestDesempateSlot5(unittest.TestCase):
               'promedio_minimos': -50.0, 'promedio_maximos': 50.0}
 
     def _optimizar(self, cierres):
-        import pandas as pd
         import calcular_slot_5 as s5
-        return s5.optimizar_ajuste(pd.DataFrame({'Close': cierres}), self.PARAMS)
+        return s5.optimizar_ajuste(_precios([(x, x, x) for x in cierres]), self.PARAMS)
 
     def test_sin_ventas_conserva_venta_base(self):
         _, ajuste_v, _, params = self._optimizar([100, 97, 95, 93, 92])
@@ -445,7 +444,74 @@ class TestDesempateSlot5(unittest.TestCase):
         self.assertEqual(self._optimizar([100, 100, 100])[:2], (0, 0))
 
     def test_con_ventas_sigue_optimizando(self):
-        self.assertNotEqual(self._optimizar([100, 95, 94, 104, 106])[1], 0)
+        # Compra a 98; con cierre 100 la venta (102) supera la ganancia mínima (100.94) y se ejecuta
+        self.assertEqual(self._optimizar([100, 98, 100, 104])[1], 30)
+
+
+def _precios(filas):
+    """DataFrame de prueba a partir de [(cierre, máximo, mínimo), ...]"""
+    import pandas as pd
+    return pd.DataFrame(filas, columns=['Close', 'High', 'Low'])
+
+
+class TestSimulacionSlot5(unittest.TestCase):
+    """(21/12/2026) El Slot 5 simula con el cierre real anterior y High/Low del día."""
+
+    BASE = {'compra_pct': -2.0, 'venta_pct': 2.0, 'ganancia_min_pct': 3.0,
+            'promedio_minimos': -50.0, 'promedio_maximos': 50.0, 'limite_valor': 10}
+
+    def _sim(self, filas, **cambios):
+        import calcular_slot_5 as s5
+        return s5.simular_operaciones(_precios(filas), {**self.BASE, **cambios})
+
+    def test_compra_al_precio_del_cierre_anterior(self):
+        # Orden: 100 * 0.98 = 98. Mínimo 97.9 la ejecuta; cierre final 100
+        r = self._sim([(100, 100, 100), (100, 101, 97.9)])
+        self.assertEqual((r['compras'], r['ventas']), (1, 0))
+        self.assertAlmostEqual(r['rentabilidad'], round((100 - 98) / 98 * 100, 2))
+
+    def test_no_compra_si_el_minimo_no_llega(self):
+        self.assertEqual(self._sim([(100, 100, 100), (99, 100, 98.1)])['operaciones'], 0)
+
+    def test_vende_en_rebote_sin_superar_el_inicio(self):
+        # Cae de 100 a 90 y rebota a 95: antes no vendía porque nunca superó +2% del inicio.
+        # Compra a 90*0.98=88.2; venta = max(90*1.02, 88.2*1.03) = 91.8
+        r = self._sim([(100, 100, 100), (90, 99, 99), (90, 90, 88), (95, 95, 90)])
+        self.assertEqual((r['compras'], r['ventas']), (1, 1))
+        self.assertAlmostEqual(r['rentabilidad'], round((91.8 - 88.2) / 88.2 * 100, 2))
+
+    def test_no_vende_si_el_maximo_no_llega(self):
+        r = self._sim([(100, 100, 100), (98, 100, 98), (98, 99.9, 97)])
+        self.assertEqual(r['ventas'], 0)
+
+    def test_respeta_ganancia_minima(self):
+        # Compra a 98. Con venta 2% la orden sería 99.96, pero el mínimo exige 98*1.03=100.94
+        r = self._sim([(100, 100, 100), (98, 100, 98), (99, 100.5, 98)])
+        self.assertEqual(r['ventas'], 0)
+
+    def test_no_vende_el_mismo_dia_que_compra(self):
+        self.assertEqual(self._sim([(100, 100, 100), (100, 110, 97)])['ventas'], 0)
+
+    def test_vende_primero_la_de_menor_precio(self):
+        # Compras a 98 y luego a 88.2; queda en cartera la de 98 tras vender la de 88.2
+        r = self._sim([(100, 100, 100), (90, 98, 98), (90, 90, 88.2), (91.8, 91.8, 90)])
+        self.assertEqual((r['compras'], r['ventas']), (2, 1))
+        self.assertAlmostEqual(r['rentabilidad'],
+                               round((91.8 + 91.8 - 98 - 88.2) / (98 + 88.2) * 100, 2))
+
+    def test_minimo_en_cero_no_ejecuta(self):
+        self.assertEqual(self._sim([(100, 100, 100), (100, 0, 0)])['operaciones'], 0)
+
+    def test_respeta_limite(self):
+        r = self._sim([(100, 100, 100)] + [(100, 100, 97)] * 5, limite_valor=2)
+        self.assertEqual(r['compras'], 2)
+
+    def test_gui_y_onboarding_usan_la_misma_simulacion(self):
+        """No deben volver a tener copias propias de la simulación del Slot 5."""
+        for archivo in ('Analisis_de_Acciones.py', 'onboarding_nuevo_ticker.py'):
+            codigo = (Path(__file__).parent / archivo).read_text(encoding='utf-8')
+            self.assertNotIn('def simular_ops(', codigo)
+            self.assertIn('encontrar_mejor_slot(', codigo)
 
 
 def run_tests():
@@ -468,6 +534,7 @@ def run_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestConsistenciaFechas))
     suite.addTests(loader.loadTestsFromTestCase(TestEstadoSyncIBKR))
     suite.addTests(loader.loadTestsFromTestCase(TestDesempateSlot5))
+    suite.addTests(loader.loadTestsFromTestCase(TestSimulacionSlot5))
 
     # Ejecutar tests
     runner = unittest.TextTestRunner(verbosity=2)

@@ -4,9 +4,13 @@
 =============================================================================
 SCRIPT: Análisis de Inversiones con Optimización Multi-Período
 =============================================================================
-VERSIÓN: 2.12.1
+VERSIÓN: 2.13.0
 FECHA DE CREACIÓN: 13/12/2025 10:45:00
 ÚLTIMA MODIFICACIÓN: 21/12/2026
+
+MEJORAS EN VERSIÓN (v2.13.0):
+- "Calcular Slot 5" simula con el cierre real del día anterior y ejecuta solo si el
+  máximo/mínimo del día llega al precio. Usa la simulación única de calcular_slot_5.py.
 
 MEJORAS EN VERSIÓN (v2.12.1):
 - FIX: "Calcular Slot 5" guardaba ajuste -30% cuando todos empataban (sin ventas
@@ -1966,118 +1970,10 @@ def administrar_parametros_activos():
         """Calcula Slot 5 - Mejor de 1-4 con ajuste ±30%"""
         from datetime import timedelta
 
-        # Configuración
-        DIAS_ANALISIS = 30
+        # Única simulación del Slot 5 (compartida con el script y el onboarding)
+        from calcular_slot_5 import DIAS_ANALISIS, encontrar_mejor_slot, optimizar_ajuste
+
         DIAS_VIGENCIA = 15
-        AJUSTE_MIN = -30
-        AJUSTE_MAX = 30
-        PASO_AJUSTE = 5
-
-        def aplicar_ajuste(params_base, ajuste_compra, ajuste_venta):
-            params = params_base.copy()
-            compra_base = params.get('compra_pct', -1.0)
-            venta_base = params.get('venta_pct', 2.0)
-            factor_compra = 1 + (ajuste_compra / 100)
-            factor_venta = 1 + (ajuste_venta / 100)
-            params['compra_pct'] = round(compra_base * factor_compra, 2)
-            params['venta_pct'] = round(venta_base * factor_venta, 2)
-            return params
-
-        def simular_ops(df_ticker, params, limite_acciones=10):
-            if df_ticker.empty or params is None:
-                return {'rentabilidad': -999, 'operaciones': 0}
-            compra_pct = params.get('compra_pct', -1.0)
-            venta_pct = params.get('venta_pct', 2.0)
-            ganancia_min_pct = params.get('ganancia_min_pct', 3.0)
-            compra_mult = params.get('compra_multiple')
-            venta_mult = params.get('venta_multiple')
-            prom_min = params.get('promedio_minimos', -5.0)
-            prom_max = params.get('promedio_maximos', 5.0)
-            if abs(prom_min) > 50:
-                prom_min = prom_min / 100
-            if abs(prom_max) > 50:
-                prom_max = prom_max / 100
-            cartera = []
-            total_compras = 0
-            total_ventas = 0
-            num_operaciones = 0
-            df_ticker = df_ticker.reset_index(drop=True)
-            for i, row in df_ticker.iterrows():
-                cierre = row['Close']
-                if i == 0:
-                    primer_cierre = cierre
-                    acum_pct = 0
-                else:
-                    acum_pct = ((cierre - primer_cierre) / primer_cierre) * 100
-                precio_compra = cierre * (1 + compra_pct / 100)
-                precio_venta = cierre * (1 + venta_pct / 100)
-                if len(cartera) < limite_acciones:
-                    comprar = False
-                    cant_compra = 1
-                    if acum_pct <= compra_pct:
-                        comprar = True
-                        if compra_mult and acum_pct <= prom_min:
-                            cant_compra = min(compra_mult, limite_acciones - len(cartera))
-                    if comprar:
-                        for _ in range(cant_compra):
-                            if len(cartera) < limite_acciones:
-                                cartera.append(precio_compra)
-                                total_compras += precio_compra
-                                num_operaciones += 1
-                if cartera:
-                    precio_compra_fifo = cartera[0]
-                    ganancia_actual = ((precio_venta - precio_compra_fifo) / precio_compra_fifo) * 100
-                    if ganancia_actual >= ganancia_min_pct and acum_pct >= venta_pct:
-                        cant_venta = 1
-                        if venta_mult and acum_pct >= prom_max:
-                            cant_venta = min(venta_mult, len(cartera))
-                        for _ in range(cant_venta):
-                            if cartera:
-                                cartera.pop(0)
-                                total_ventas += precio_venta
-                                num_operaciones += 1
-            if cartera and not df_ticker.empty:
-                valor_cartera = len(cartera) * df_ticker.iloc[-1]['Close']
-            else:
-                valor_cartera = 0
-            if total_compras > 0:
-                rentabilidad = ((total_ventas + valor_cartera - total_compras) / total_compras) * 100
-            else:
-                rentabilidad = 0
-            return {'rentabilidad': round(rentabilidad, 2), 'operaciones': num_operaciones}
-
-        def encontrar_mejor_slot_base(df_ticker, slots, ticker):
-            mejor_slot = '1'
-            mejor_rent = -999
-            mejor_params = None
-            for slot_num in ['1', '2', '3', '4']:
-                params = slots[slot_num].get(ticker)
-                if params:
-                    sim = simular_ops(df_ticker, params)
-                    if sim['rentabilidad'] > mejor_rent:
-                        mejor_rent = sim['rentabilidad']
-                        mejor_slot = slot_num
-                        mejor_params = params.copy()
-            return mejor_slot, mejor_rent, mejor_params
-
-        def optimizar_ajuste(df_ticker, params_base):
-            mejor_ajuste_c = 0
-            mejor_ajuste_v = 0
-            mejor_rent = simular_ops(df_ticker, params_base)['rentabilidad']
-            mejor_params = params_base.copy()
-            # Del ajuste mas chico al mas grande: con igual rentabilidad se queda el mas cercano
-            # a 0%. Antes, sin ventas simuladas todo empataba y ganaba -30% (21/12/2026).
-            ajustes = sorted(range(AJUSTE_MIN, AJUSTE_MAX + 1, PASO_AJUSTE), key=abs)
-            for ajuste_c in ajustes:
-                for ajuste_v in ajustes:
-                    params_test = aplicar_ajuste(params_base, ajuste_c, ajuste_v)
-                    sim = simular_ops(df_ticker, params_test)
-                    if sim['rentabilidad'] > mejor_rent:
-                        mejor_rent = sim['rentabilidad']
-                        mejor_ajuste_c = ajuste_c
-                        mejor_ajuste_v = ajuste_v
-                        mejor_params = params_test.copy()
-            return mejor_ajuste_c, mejor_ajuste_v, mejor_rent, mejor_params
 
         # Ventana de progreso
         ventana_calc = tk.Toplevel(ventana_params)
@@ -2142,7 +2038,7 @@ def administrar_parametros_activos():
                 if df_ticker.empty:
                     continue
 
-                mejor_slot, rent_base, params_base = encontrar_mejor_slot_base(df_ticker, slots, ticker)
+                mejor_slot, rent_base, params_base = encontrar_mejor_slot(df_ticker, slots, ticker)
                 if not params_base:
                     continue
 

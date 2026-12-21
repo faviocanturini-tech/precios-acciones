@@ -283,6 +283,7 @@
 
 ## Tareas Completadas - Diciembre 2026
 
+- [x] **21/12/2026**: **Slot 5 simula con el cierre real anterior** (`calcular_slot_5.py` v2.0.0). Antes compraba/vendía según el % desde el primer día de la ventana y daba todo por ejecutado. Ahora la orden sale del cierre de ayer y se ejecuta solo si High/Low llega al precio; vende primero la de menor precio, respeta ganancia mínima y `limite_valor`. GUI y onboarding importan esta simulación (eran 3 copias). Pendiente: Slots 3/4 y `comparar_slots_rentabilidad.py` siguen con la simulación anterior.
 - [x] **21/12/2026**: **Fix desempate del Slot 5.** Sin ventas simuladas todos los ajustes de venta empatan y se guardaba -30% (el primero probado): 20 de 29 tickers del Slot 5 dec14 y los 11 saltos de extremo a extremo nov30→dec14. Ahora gana el ajuste más cercano a 0% (`calcular_slot_5.py` v1.1.0 y `Analisis_de_Acciones.py` v2.12.1). Pendiente aparte: el simulador da por ejecutadas todas las órdenes sin comprobar High/Low (al día siguiente se alcanza el precio en ~26% de las ventas y ~38% de las compras), lo que empuja hacia +30%.
 - [x] **21/12/2026**: **El monitor intraday no inicia sin Slot 6 de hoy aprobado.** Sin análisis usaba 3% fijo de ganancia mínima y no aplicaba el límite dinámico (menos prudente). `motivo_sin_slot6()` en `estado_sync_ibkr.py`; `monitor_precios_intraday.py` v1.5.0 no arranca y muestra la causa (también al cambiar de día si quedó abierto); `watchdog_monitor.ps1` lo comprueba antes de iniciarlo.
 - [x] **18/12/2026**: **Sin sync de IBKR no hay Slot 6 ni envío de órdenes.** El token Flex Real venció el 17/12 y el Slot 6 de IBKR-UK Real del 17 y 18/12 se generó y aprobó con posiciones del 16/12: `verificar_calidad_sync_ibkr` toleraba 2 días y solo avisaba. Nuevo `estado_sync_ibkr.py` (regla única, causa y solución); `sync_ibkr_flex.py` v1.11.0 registra cada intento en `data/estado_sync_ibkr_{real,paper}.json`, escribe el error antes del diálogo modal (que colgaba la tarea 10 min) y oculta el token; `Trading_Claude.py` v2.14.0 reintenta 1 vez y sale con código 9; `ejecutar_slot6_todas_plataformas.py`, `run_slot6_cmd.py` y `verificar_slot6.py` muestran la causa y siguen con las demás plataformas; `enviar_ordenes_ibkr.py` v1.6.0 y `mcp_trading_server.py` v1.1.0 bloquean el Slot 6. 7 tests nuevos (`TestEstadoSyncIBKR`).
@@ -435,8 +436,9 @@ else:  # Corto plazo - menos ganancia
 ### Procedimiento por Ticker
 
 1. **Determinar mejor slot base**: Simular Slots 1, 2, 3 y 4 con datos de 30 días, elegir el de mayor rentabilidad
+   - **Simulación**: cada día la orden se calcula con el cierre real del día anterior. Compra si el Low llega al precio; vende si el High llega al precio (nunca bajo la ganancia mínima), primero la acción de menor precio. No vende el mismo día que compra.
 2. **Optimizar ajuste**: Probar combinaciones de ajuste (-30% a +30%, paso 5%) en compra_pct y venta_pct
-3. **Guardar mejor combinación**: El ajuste que maximiza rentabilidad
+3. **Guardar mejor combinación**: El ajuste que maximiza rentabilidad; si empatan, el más cercano a 0%
 
 ### Script CLI
 

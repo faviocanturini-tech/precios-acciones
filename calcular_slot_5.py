@@ -12,8 +12,9 @@ Uso:
     python calcular_slot_5.py              # Calcula y muestra tabla
     python calcular_slot_5.py --guardar    # Guarda en parametros_activos.json
 
-Versión: 1.1.0
-Fecha: 21/12/2026 (desempate: gana el ajuste más cercano a 0%)
+Versión: 2.0.0
+Fecha: 21/12/2026 (simula con el cierre real anterior y High/Low del día;
+       única simulación del Slot 5: la usan también la GUI y el onboarding)
 """
 
 import argparse
@@ -85,90 +86,96 @@ def aplicar_ajuste(params_base, ajuste_compra, ajuste_venta):
     return params
 
 
-def simular_operaciones(df_ticker, params, limite_acciones=10):
-    """Simula operaciones para un ticker con parámetros dados."""
+def simular_operaciones(df_ticker, params, limite_acciones=None):
+    """
+    Simula operaciones como las órdenes reales (misma lógica que las señales de la GUI):
+    - Cada día la orden se calcula con el CIERRE REAL DEL DÍA ANTERIOR.
+    - Compra si el mínimo del día llega al precio de compra y hay espacio en cartera.
+    - Vende si el máximo del día llega al precio de venta (que nunca es menor a la
+      ganancia mínima), solo acciones que ya se tenían al abrir, la de MENOR precio primero.
+    - Cantidades múltiples según el % acumulado desde el último cambio de dirección.
+
+    df_ticker: precios de un ticker ordenados por fecha, con Close, High y Low.
+    """
     if df_ticker.empty or params is None:
-        return {'rentabilidad': -999, 'operaciones': 0}
+        return {'rentabilidad': -999, 'operaciones': 0, 'compras': 0, 'ventas': 0}
 
     compra_pct = params.get('compra_pct', -1.0)
     venta_pct = params.get('venta_pct', 2.0)
     ganancia_min_pct = params.get('ganancia_min_pct', 3.0)
-    compra_mult = params.get('compra_multiple')
-    venta_mult = params.get('venta_multiple')
-    prom_min = params.get('promedio_minimos', -5.0)
-    prom_max = params.get('promedio_maximos', 5.0)
+    compra_mult = int(params.get('compra_multiple') or 1)
+    venta_mult = int(params.get('venta_multiple') or 1)
+    prom_min = params.get('promedio_minimos') or 0
+    prom_max = params.get('promedio_maximos') or 0
+    if limite_acciones is None:
+        limite_acciones = 10
+        if params.get('limite_tipo', 'acciones') == 'acciones':
+            limite_acciones = int(params.get('limite_valor') or 10)
 
     if abs(prom_min) > 50:
         prom_min = prom_min / 100
     if abs(prom_max) > 50:
         prom_max = prom_max / 100
 
-    cartera = []
-    total_compras = 0
-    total_ventas = 0
-    num_operaciones = 0
+    cierres = df_ticker['Close'].tolist()
+    maximos = df_ticker['High'].tolist()
+    minimos = df_ticker['Low'].tolist()
 
-    df_ticker = df_ticker.reset_index(drop=True)
+    cartera = []  # precios de compra, de menor a mayor
+    total_compras = total_ventas = 0
+    num_compras = num_ventas = 0
 
-    for i, row in df_ticker.iterrows():
-        cierre = row['Close']
+    referencia = cierres[0]  # cierre del último cambio de dirección
+    var_anterior = 0
 
-        if i == 0:
-            primer_cierre = cierre
-            acum_pct = 0
-        else:
-            acum_pct = ((cierre - primer_cierre) / primer_cierre) * 100
+    # El primer día solo aporta el cierre de referencia
+    for i in range(1, len(cierres)):
+        cierre_ayer = cierres[i - 1]
+        if i >= 2:
+            var = cierre_ayer - cierres[i - 2]
+            if var * var_anterior < 0:
+                referencia = cierres[i - 2]
+            var_anterior = var
+        acum_pct = (cierre_ayer - referencia) / referencia * 100
 
-        precio_compra = cierre * (1 + compra_pct / 100)
-        precio_venta = cierre * (1 + venta_pct / 100)
+        # Órdenes del día, enviadas antes de abrir
+        precio_compra = cierre_ayer * (1 + compra_pct / 100)
+        cant_compra = compra_mult if prom_min < 0 and acum_pct <= prom_min else 1
+        cant_compra = min(cant_compra, limite_acciones - len(cartera))
 
-        # COMPRA
-        if len(cartera) < limite_acciones:
-            comprar = False
-            cant_compra = 1
-
-            if acum_pct <= compra_pct:
-                comprar = True
-                if compra_mult and acum_pct <= prom_min:
-                    cant_compra = min(compra_mult, limite_acciones - len(cartera))
-
-            if comprar:
-                for _ in range(cant_compra):
-                    if len(cartera) < limite_acciones:
-                        cartera.append(precio_compra)
-                        total_compras += precio_compra
-                        num_operaciones += 1
-
-        # VENTA (FIFO)
+        precio_venta = cierre_ayer * (1 + venta_pct / 100)
+        cant_venta = 0
         if cartera:
-            precio_compra_fifo = cartera[0]
-            ganancia_actual = ((precio_venta - precio_compra_fifo) / precio_compra_fifo) * 100
+            precio_venta = max(precio_venta, cartera[0] * (1 + ganancia_min_pct / 100))
+            cant_venta = venta_mult if prom_max > 0 and acum_pct >= prom_max else 1
+            cant_venta = min(cant_venta, len(cartera))
+            # Ninguna a pérdida y ganancia total >= mínima (igual que la GUI). La primera
+            # siempre cumple: su precio de venta ya incluye la ganancia mínima.
+            while cant_venta > 1 and (
+                    cartera[cant_venta - 1] > precio_venta or
+                    precio_venta * cant_venta < sum(cartera[:cant_venta]) * (1 + ganancia_min_pct / 100)):
+                cant_venta -= 1
 
-            if ganancia_actual >= ganancia_min_pct and acum_pct >= venta_pct:
-                cant_venta = 1
-                if venta_mult and acum_pct >= prom_max:
-                    cant_venta = min(venta_mult, len(cartera))
+        # ¿El mercado llegó al precio? (High/Low en 0 = dato faltante: no se ejecuta)
+        if cant_venta > 0 and maximos[i] >= precio_venta:
+            del cartera[:cant_venta]
+            total_ventas += precio_venta * cant_venta
+            num_ventas += cant_venta
+        if cant_compra > 0 and 0 < minimos[i] <= precio_compra:
+            cartera = sorted(cartera + [precio_compra] * cant_compra)
+            total_compras += precio_compra * cant_compra
+            num_compras += cant_compra
 
-                for _ in range(cant_venta):
-                    if cartera:
-                        cartera.pop(0)
-                        total_ventas += precio_venta
-                        num_operaciones += 1
-
-    # Valor cartera final
-    if cartera and not df_ticker.empty:
-        valor_cartera = len(cartera) * df_ticker.iloc[-1]['Close']
-    else:
-        valor_cartera = 0
-
+    valor_cartera = len(cartera) * cierres[-1]
+    rentabilidad = 0
     if total_compras > 0:
         rentabilidad = ((total_ventas + valor_cartera - total_compras) / total_compras) * 100
-    else:
-        rentabilidad = 0
 
     return {
         'rentabilidad': round(rentabilidad, 2),
-        'operaciones': num_operaciones
+        'operaciones': num_compras + num_ventas,
+        'compras': num_compras,
+        'ventas': num_ventas
     }
 
 
