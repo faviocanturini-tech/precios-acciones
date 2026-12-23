@@ -389986,10 +389986,10 @@
           "fecha": "2026-12-23",
           "hora_analisis": "10:16:17",
           "ticker": "KMI",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 33.13,
           "precio_venta_sugerido": 34.0,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S1",
           "slot_origen_venta": "S5",
@@ -390009,7 +390009,8 @@
             "slot_seleccionado_venta": "5.-Optimizado-dec21",
             "razon_precio_compra": "Neutral: S1 balance",
             "razon_precio_venta": "Neutral: S5 balance",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=47.9, Patrón='Cerca de máximos'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=47.9, Patrón='Cerca de máximos'",
+            "ajuste_claude": "comprar → esperar: Cerca de maximos y pegado a resistencia (33.26 vs 33.8); descuento -0.39% insuficiente para compra en maximos (Paso 2.5). RSI 47.9 neutral pero sin retroceso real; pre-market +1.16% gapea hacia resistencia."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -390483,7 +390484,24 @@
             "reglas_violadas": []
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-23 10:49",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TYBA",
+            "modo": "Real",
+            "ticker": "KMI",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "Cerca de maximos y pegado a resistencia (33.26 vs 33.8); descuento -0.39% insuficiente para compra en maximos (Paso 2.5). RSI 47.9 neutral pero sin retroceso real; pre-market +1.16% gapea hacia resistencia."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-22",
@@ -390803,10 +390821,10 @@
           "fecha": "2026-12-23",
           "hora_analisis": "10:17:16",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 727.65,
           "precio_venta_sugerido": 743.02,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S2",
           "slot_origen_venta": "S1",
@@ -390827,7 +390845,8 @@
             "slot_seleccionado_venta": "1.-Ponderado-12m",
             "razon_precio_compra": "Tendencia alcista: S2 cercano",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
-            "razon_decision": "Compra por señal de slots 1-5. RSI=70.5, Patrón='En máximos del período'"
+            "razon_decision": "Compra por señal de slots 1-5. RSI=70.5, Patrón='En máximos del período'",
+            "ajuste_claude": "comprar → esperar: RSI 70.5 (>70) sobrecompra, en maximos del periodo, a 0.5% de resistencia (732.04 vs 735.88); descuento -0.60% insuficiente (Paso 2.1/2.5). Veto compra en sobrecompra/maximos."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -390992,6 +391011,23 @@
       "sync_ibkr": {
         "fecha": "2026-12-23 09:51",
         "vigente": true
+      },
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-23 10:49",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "IBKR-UK",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 70.5 (>70) sobrecompra, en maximos del periodo, a 0.5% de resistencia (732.04 vs 735.88); descuento -0.60% insuficiente (Paso 2.1/2.5). Veto compra en sobrecompra/maximos."
+          }
+        ]
       }
     },
     {
@@ -391580,6 +391616,14 @@
       "sync_ibkr": {
         "fecha": "2026-12-23 09:51",
         "vigente": true
+      },
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-23 10:49",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": []
       }
     },
     {
@@ -391768,10 +391812,10 @@
           "fecha": "2026-12-23",
           "hora_analisis": "10:19:16",
           "ticker": "META",
-          "accion": "comprar",
+          "accion": "esperar",
           "precio_compra_sugerido": 727.65,
           "precio_venta_sugerido": 743.02,
-          "cantidad_compra": 1,
+          "cantidad_compra": 0,
           "cantidad_venta": 0,
           "slot_origen_compra": "S2",
           "slot_origen_venta": "S1",
@@ -391793,7 +391837,8 @@
             "razon_precio_compra": "Tendencia alcista: S2 cercano",
             "razon_precio_venta": "RSI alto + máximos: S1 cercano",
             "razon_decision": "Compra por señal de slots 1-5. RSI=70.5, Patrón='En máximos del período'",
-            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $730.65"
+            "comision_trii": "Comisión TRII: $3.00 (1 acc × $3.00/acc). Costo total: $730.65",
+            "ajuste_claude": "comprar → esperar: RSI 70.5 (>70) sobrecompra, en maximos del periodo, a 0.5% de resistencia (732.04 vs 735.88); descuento -0.60% insuficiente (Paso 2.1/2.5). Veto compra en sobrecompra/maximos."
           },
           "limite_acciones": 10,
           "ganancia_minima_dinamica": 3.0,
@@ -391991,8 +392036,25 @@
             ]
           }
         }
-      ]
+      ],
+      "revision_claude": {
+        "revisado": true,
+        "aprobado": true,
+        "modelo": "claude-opus-4-8",
+        "fecha_revision": "2026-12-23 10:49",
+        "metodo": "Revisión ticker por ticker (Pasos 0/2.1/2.5 CLAUDE.md)",
+        "ajustes": [
+          {
+            "plataforma": "TRII",
+            "modo": "Real",
+            "ticker": "META",
+            "de": "comprar",
+            "a": "esperar",
+            "motivo": "RSI 70.5 (>70) sobrecompra, en maximos del periodo, a 0.5% de resistencia (732.04 vs 735.88); descuento -0.60% insuficiente (Paso 2.1/2.5). Veto compra en sobrecompra/maximos."
+          }
+        ]
+      }
     }
   ],
-  "ultima_actualizacion": "2026-12-22 09:39"
+  "ultima_actualizacion": "2026-12-23 10:49"
 }
