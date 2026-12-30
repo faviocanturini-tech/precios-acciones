@@ -399223,6 +399223,854 @@
           }
         }
       ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "fecha_trading": "2026-12-30",
+      "fecha_analisis": "2026-12-30",
+      "fecha_cierre_usado": "2026-12-29",
+      "hora": "10:43:50",
+      "plataforma": "TYBA",
+      "modo": "Real",
+      "contexto_mercado": {
+        "SPY": {
+          "variacion_5d": 1.03,
+          "tendencia": 76,
+          "ultimo_precio": 736.23
+        },
+        "QQQ": {
+          "variacion_5d": 0.83,
+          "tendencia": 56,
+          "ultimo_precio": 674.72
+        }
+      },
+      "contexto_global": {
+        "noticias": [],
+        "nivel_riesgo": "medio",
+        "sesgo": "neutral",
+        "notas": ""
+      },
+      "decisiones_tickers": [
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:27",
+          "ticker": "AAPL",
+          "accion": "vender",
+          "precio_compra_sugerido": 336.53,
+          "precio_venta_sugerido": 347.18,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S3",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 1,
+          "precio_compra_minimo": 329.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (39.3)",
+              "Pre-market negativo (-0.8%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "3.-CLAUDE-largo-dec",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Tendencia bajista: S3 mayor descuento",
+            "razon_precio_venta": "Tendencia bajista: S5 salir pronto",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=39.3, Patrón='Cerca de máximos', Cartera=1"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:27",
+          "ticker": "AMZN",
+          "accion": "vender",
+          "precio_compra_sugerido": 267.69,
+          "precio_venta_sugerido": 284.68,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "alta",
+          "acciones_cartera": 2,
+          "precio_compra_minimo": 246.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (68.2)",
+              "Estocástico sobrecomprado (94.7)",
+              "Tendencia corto plazo muy alcista (68, 83)",
+              "Cerca de resistencia (275.58, dist: 0.6%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "RSI alto: S5 mayor ganancia",
+            "razon_decision": "Oportunidad de venta detectada (score: 9). RSI=68.2, Patrón='En máximos del período', Var5d=0.4%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:27",
+          "ticker": "AVGO",
+          "accion": "vender",
+          "precio_compra_sugerido": 390.02,
+          "precio_venta_sugerido": 404.75,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S1",
+          "confianza": "alta",
+          "acciones_cartera": 17,
+          "precio_compra_minimo": 331.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI sobrecomprado (83.6)",
+              "Estocástico sobrecomprado (92.2)",
+              "Cerca de resistencia (405.65, dist: 1.9%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Tendencia alcista: S1 cercano",
+            "razon_precio_venta": "RSI alto + máximos: S1 cercano",
+            "razon_decision": "Oportunidad de venta detectada (score: 10). RSI=83.6, Patrón='Cerca de máximos', Var5d=2.3%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "BRK-B",
+          "accion": "comprar",
+          "precio_compra_sugerido": 583.2,
+          "precio_venta_sugerido": 603.23,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (61.1)",
+              "Estocástico sobrecomprado (98.5)",
+              "Tendencia corto plazo muy alcista (99, 91)",
+              "Cerca de resistencia (595.83, dist: 0.8%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S5 balance",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=61.1, Patrón='En máximos del período'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "COHR",
+          "accion": "vender",
+          "precio_compra_sugerido": 245.73,
+          "precio_venta_sugerido": 252.73,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 21,
+          "precio_compra_minimo": 233.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (56.0)",
+              "Pre-market negativo (-1.4%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de mínimos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Tendencia alcista: S1 cercano",
+            "razon_precio_venta": "Tendencia alcista: S5 mayor ganancia",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=56.0, Patrón='Cerca de mínimos', Cartera=21"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "GLD",
+          "accion": "esperar",
+          "precio_compra_sugerido": 318.78,
+          "precio_venta_sugerido": 335.91,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S1",
+          "confianza": "media",
+          "acciones_cartera": 23,
+          "precio_compra_minimo": 329.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (33.9)",
+              "Estocástico sobrevendido (1.3)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En mínimos del período",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S1 balance [NINGUNO CUMPLE 3%]",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=33.9, Patrón='En mínimos del período', Cartera=23"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": false,
+            "advertencias": [
+              "Ganancia 2.10% < 3.0% mínimo. Compra mín: $329.00, Venta: $335.91"
+            ],
+            "reglas_violadas": [
+              "GANANCIA_MINIMA"
+            ]
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "GOOGL",
+          "accion": "vender",
+          "precio_compra_sugerido": 280.12,
+          "precio_venta_sugerido": 291.55,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S3",
+          "confianza": "media",
+          "acciones_cartera": 16,
+          "precio_compra_minimo": 278.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (50.8)",
+              "Pre-market negativo (-1.4%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "3.-CLAUDE-largo-dec",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S3 balance",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=50.8, Patrón='Cerca de máximos', Cartera=16"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "INTC",
+          "accion": "vender",
+          "precio_compra_sugerido": 56.98,
+          "precio_venta_sugerido": 58.25,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S1",
+          "confianza": "media",
+          "acciones_cartera": 4,
+          "precio_compra_minimo": 54.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (54.2)",
+              "Pre-market negativo (-1.2%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S1 balance",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=54.2, Patrón='Cerca de máximos', Cartera=4"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "JNJ",
+          "accion": "vender",
+          "precio_compra_sugerido": 259.45,
+          "precio_venta_sugerido": 263.69,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S5",
+          "slot_origen_venta": "S4",
+          "confianza": "media",
+          "acciones_cartera": 1,
+          "precio_compra_minimo": 252.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (34.8)",
+              "Tendencia corto plazo muy alcista (97, 67)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "5.-Optimizado-dec21",
+            "slot_seleccionado_venta": "4.-CLAUDE-corto-dec",
+            "razon_precio_compra": "Tendencia bajista: S5 mayor descuento",
+            "razon_precio_venta": "Tendencia bajista: S4 salir pronto",
+            "razon_decision": "Oportunidad de venta detectada (score: 6). RSI=34.8, Patrón='En máximos del período', Var5d=2.1%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "KMI",
+          "accion": "comprar",
+          "precio_compra_sugerido": 33.97,
+          "precio_venta_sugerido": 34.86,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (56.7)",
+              "Estocástico sobrecomprado (96.1)",
+              "Tendencia corto plazo muy alcista (71, 91)",
+              "Cerca de resistencia (34.25, dist: 0.4%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Tendencia alcista: S1 cercano",
+            "razon_precio_venta": "Neutral: S5 balance",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=56.7, Patrón='En máximos del período'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "META",
+          "accion": "vender",
+          "precio_compra_sugerido": 717.74,
+          "precio_venta_sugerido": 742.72,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S2",
+          "slot_origen_venta": "S5",
+          "confianza": "alta",
+          "acciones_cartera": 3,
+          "precio_compra_minimo": 652.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (67.4)",
+              "Pre-market negativo (-1.7%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "2.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Tendencia alcista: S2 cercano",
+            "razon_precio_venta": "RSI alto: S5 mayor ganancia",
+            "razon_decision": "Oportunidad de venta detectada (score: 7). RSI=67.4, Patrón='Cerca de máximos', Var5d=-1.4%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "MSFT",
+          "accion": "comprar",
+          "precio_compra_sugerido": 454.54,
+          "precio_venta_sugerido": 465.07,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S5",
+          "slot_origen_venta": "S4",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (42.8)",
+              "Estocástico sobrecomprado (82.7)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "5.-Optimizado-dec21",
+            "slot_seleccionado_venta": "4.-CLAUDE-corto-dec",
+            "razon_precio_compra": "Tendencia bajista: S5 mayor descuento",
+            "razon_precio_venta": "Tendencia bajista: S4 salir pronto",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=42.8, Patrón='Cerca de máximos'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "NDAQ",
+          "accion": "comprar",
+          "precio_compra_sugerido": 113.74,
+          "precio_venta_sugerido": 118.74,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S5",
+          "slot_origen_venta": "S3",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (48.3)",
+              "Tendencia corto plazo muy alcista (73, 93)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "5.-Optimizado-dec21",
+            "slot_seleccionado_venta": "3.-CLAUDE-largo-dec",
+            "razon_precio_compra": "Tendencia alcista: S5 cercano",
+            "razon_precio_venta": "Tendencia alcista: S3 mayor ganancia",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=48.3, Patrón='En máximos del período'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "NVDA",
+          "accion": "vender",
+          "precio_compra_sugerido": 136.75,
+          "precio_venta_sugerido": 143.05,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S3",
+          "confianza": "media",
+          "acciones_cartera": 11,
+          "precio_compra_minimo": 126.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (58.9)",
+              "Pre-market negativo (-2.0%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "3.-CLAUDE-largo-dec",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S3 balance",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=58.9, Patrón='Cerca de máximos', Cartera=11"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "PLTR",
+          "accion": "vender",
+          "precio_compra_sugerido": 205.4,
+          "precio_venta_sugerido": 212.7,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S2",
+          "slot_origen_venta": "S1",
+          "confianza": "alta",
+          "acciones_cartera": 2,
+          "precio_compra_minimo": 185.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI sobrecomprado (72.2)",
+              "Estocástico sobrecomprado (93.6)",
+              "Pre-market muy positivo (+2.9%)",
+              "Cerca de resistencia (210.97, dist: 1.2%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "2.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Tendencia alcista: S2 cercano",
+            "razon_precio_venta": "RSI alto + máximos: S1 cercano",
+            "razon_decision": "Oportunidad de venta detectada (score: 12). RSI=72.2, Patrón='En máximos del período', Var5d=1.4%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "PPLT",
+          "accion": "vender",
+          "precio_compra_sugerido": 12.33,
+          "precio_venta_sugerido": 12.81,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S3",
+          "confianza": "alta",
+          "acciones_cartera": 10,
+          "precio_compra_minimo": 11.9,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (54.6)",
+              "Tendencia corto plazo muy alcista (76, 79)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "3.-CLAUDE-largo-dec",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S3 balance",
+            "razon_decision": "Oportunidad de venta detectada (score: 8). RSI=54.6, Patrón='Cerca de máximos', Var5d=5.0%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "QQQM",
+          "accion": "comprar",
+          "precio_compra_sugerido": 273.94,
+          "precio_venta_sugerido": 280.61,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S3",
+          "slot_origen_venta": "S1",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (60.0)",
+              "Estocástico sobrecomprado (84.7)",
+              "Cerca de resistencia (281.43, dist: 1.3%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "3.-CLAUDE-largo-dec",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Neutral: S3 balance",
+            "razon_precio_venta": "Neutral: S1 balance",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=60.0, Patrón='Cerca de máximos'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "SMCI",
+          "accion": "vender",
+          "precio_compra_sugerido": 25.92,
+          "precio_venta_sugerido": 26.92,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "alta",
+          "acciones_cartera": 15,
+          "precio_compra_minimo": 21.5,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (65.2)",
+              "Pre-market negativo (-0.6%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "RSI alto: S5 mayor ganancia",
+            "razon_decision": "Oportunidad de venta detectada (score: 7). RSI=65.2, Patrón='Cerca de máximos', Var5d=1.4%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "SPCX",
+          "accion": "vender",
+          "precio_compra_sugerido": 153.26,
+          "precio_venta_sugerido": 157.51,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "alta",
+          "acciones_cartera": 5,
+          "precio_compra_minimo": 139.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI sobrecomprado (80.2)",
+              "Estocástico sobrecomprado (81.5)",
+              "Pre-market muy negativo (-3.3%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Rebote desde mínimo reciente",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Tendencia alcista: S1 cercano",
+            "razon_precio_venta": "RSI alto: S5 mayor ganancia",
+            "razon_decision": "Oportunidad de venta detectada (score: 8). RSI=80.2, Patrón='Rebote desde mínimo reciente', Var5d=2.8%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "SPYM",
+          "accion": "vender",
+          "precio_compra_sugerido": 85.74,
+          "precio_venta_sugerido": 87.04,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S2",
+          "slot_origen_venta": "S1",
+          "confianza": "media",
+          "acciones_cartera": 15,
+          "precio_compra_minimo": 81.3,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (55.7)",
+              "Estocástico sobrecomprado (92.4)",
+              "Cerca de resistencia (88.25, dist: 1.9%)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "En máximos del período",
+            "slot_seleccionado_compra": "2.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Neutral: S2 balance",
+            "razon_precio_venta": "Neutral: S1 balance",
+            "razon_decision": "Oportunidad de venta detectada (score: 6). RSI=55.7, Patrón='En máximos del período', Var5d=1.0%"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "TSLA",
+          "accion": "vender",
+          "precio_compra_sugerido": 375.4,
+          "precio_venta_sugerido": 393.23,
+          "cantidad_compra": 0,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 10,
+          "precio_compra_minimo": 357.5,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (62.0)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Rango medio",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S5 balance",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=62.0, Patrón='Rango medio', Cartera=10"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "TSM",
+          "accion": "vender",
+          "precio_compra_sugerido": 340.14,
+          "precio_venta_sugerido": 351.45,
+          "cantidad_compra": 1,
+          "cantidad_venta": 1,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S5",
+          "confianza": "media",
+          "acciones_cartera": 1,
+          "precio_compra_minimo": 340.0,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (52.3)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Rango medio",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "5.-Optimizado-dec21",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S5 balance",
+            "razon_decision": "Venta por señal de slots 1-5. RSI=52.3, Patrón='Rango medio', Cartera=1"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        },
+        {
+          "fecha": "2026-12-30",
+          "hora_analisis": "10:44:28",
+          "ticker": "XLK",
+          "accion": "comprar",
+          "precio_compra_sugerido": 163.81,
+          "precio_venta_sugerido": 170.12,
+          "cantidad_compra": 1,
+          "cantidad_venta": 0,
+          "slot_origen_compra": "S1",
+          "slot_origen_venta": "S1",
+          "confianza": "media",
+          "acciones_cartera": 0,
+          "precio_compra_minimo": null,
+          "justificacion": {
+            "factores_tecnicos": [
+              "RSI neutral (58.8)",
+              "Estocástico sobrecomprado (81.0)"
+            ],
+            "contexto_mercado": "Mercado neutral (fuerza: 66)",
+            "patron_detectado": "Cerca de máximos",
+            "slot_seleccionado_compra": "1.-Ponderado-12m",
+            "slot_seleccionado_venta": "1.-Ponderado-12m",
+            "razon_precio_compra": "Neutral: S1 balance",
+            "razon_precio_venta": "Neutral: S1 balance",
+            "razon_decision": "Compra por señal de slots 1-5. RSI=58.8, Patrón='Cerca de máximos'"
+          },
+          "limite_acciones": 10,
+          "ganancia_minima_dinamica": 3.0,
+          "validacion": {
+            "cumple_todas": true,
+            "advertencias": [],
+            "reglas_violadas": []
+          }
+        }
+      ]
     }
   ],
   "ultima_actualizacion": "2026-12-28 09:12"
